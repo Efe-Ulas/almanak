@@ -3,6 +3,14 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+#: includes/PostType.php
+msgid "\"Olduğu gibi\" yüklenen HTML sayfaları her zaman kendi tasarımıyla görünür."
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Adres"
+msgstr ""
+
 #: includes/Blocks.php includes/PostType.php
 msgid "Almanak"
 msgstr ""
@@ -12,11 +20,23 @@ msgid "Almanak Ara"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Almanak Arşivi"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Almanak Bölümü"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Almanak Dipnotları"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Almanak Dizini"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Almanak Grafiği"
 msgstr ""
 
 #: assets/js/editor.js
@@ -35,8 +55,20 @@ msgstr ""
 msgid "Almanak dizinini aç"
 msgstr ""
 
+#: includes/PostType.php
+msgid "Almanak görünümü"
+msgstr ""
+
 #: assets/js/editor.js
 msgid "Almanak künyesi"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Almanak tasarımı"
+msgstr ""
+
+#: includes/PostType.php
+msgid "Almanak tasarımı (kendi başlığı, yan içindekiler, koyu görünüm)"
 msgstr ""
 
 #: includes/PostType.php templates/archive.php
@@ -56,6 +88,14 @@ msgid "Almanağı Görüntüle"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Alt sınır"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Alt yazı"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Alttaki + ile yeni kart ekleyin."
 msgstr ""
 
@@ -67,8 +107,16 @@ msgstr ""
 msgid "Ana sayfa ve RSS akışında yazılarla birlikte göster"
 msgstr ""
 
+#: includes/Blocks.php
+msgid "Ara:"
+msgstr ""
+
 #: includes/PostType.php
 msgid "Arşiv"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Arşiv (arama ve filtreler sayfada kendiliğinden oluşur)"
 msgstr ""
 
 #: templates/header.php
@@ -80,7 +128,15 @@ msgid "Açıklama"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Başlık"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Başlık üstü etiket"
+msgstr ""
+
+#: includes/Blocks.php
+msgid "Başlık, yazar veya konu ara…"
 msgstr ""
 
 #: assets/js/editor.js
@@ -143,15 +199,27 @@ msgstr ""
 msgid "Büyük sayı"
 msgstr ""
 
+#: includes/HtmlImport.php
+msgid "Daha önce eklenen bir dosyayı yeniden seçerseniz içeriği dosyadakiyle değiştirilir; editörde yaptığınız değişiklikler revizyonlarda kalır."
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Değer"
+msgstr ""
+
 #: assets/js/editor.js
 msgid "Dinamik (geniş kutu)"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Dipnot ekle"
 msgstr ""
 
 #: templates/single.php
 msgid "Dipnot:"
 msgstr ""
 
-#: includes/PostType.php
+#: includes/PostType.php assets/js/editor.js
 msgid "Dipnotlar"
 msgstr ""
 
@@ -168,11 +236,27 @@ msgid "Dosya / Almanak"
 msgstr ""
 
 #: includes/HtmlImport.php
+msgid "Dosya almanak düzeninde değil; \"olduğu gibi\" seçeneğiyle ekleyebilirsiniz."
+msgstr ""
+
+#: includes/HtmlImport.php
 msgid "Dosya yüklenemedi (boyut sınırı aşılmış olabilir)."
+msgstr ""
+
+#: includes/Blocks.php
+msgid "Dönem:"
 msgstr ""
 
 #: includes/PostType.php
 msgid "Dört Çeyrekte Kronoloji"
+msgstr ""
+
+#: includes/HtmlImport.php
+msgid "Düzenlenebilir yazıya dönüştür (önerilen)"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Ekle"
 msgstr ""
 
 #: assets/js/editor.js
@@ -187,8 +271,20 @@ msgstr ""
 msgid "Eşik veya senaryo kartlarını yan yana dizer."
 msgstr ""
 
+#: assets/js/editor.js
+msgid "Filtre teması"
+msgstr ""
+
 #: includes/PostType.php
 msgid "Gelecek Yıl Perspektifi"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Grafik"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Grafik başlığı"
 msgstr ""
 
 #: assets/js/editor.js
@@ -199,12 +295,24 @@ msgstr ""
 msgid "Görünen tarih (isteğe bağlı)"
 msgstr ""
 
+#: assets/js/editor.js
+msgid "Görünüm"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Gösterge açıklamaları"
+msgstr ""
+
 #: includes/HtmlImport.php
 msgid "HTML Yükle"
 msgstr ""
 
 #: includes/HtmlImport.php
-msgid "Hazır HTML almanaklarını ortam kütüphanesinden ya da bilgisayarınızdan seçin. Her biri olduğu gibi yayımlanır ve dizine eklenir. Aynı adlı dosyayı yeniden eklerseniz almanak güncellenir."
+msgid "HTML sayfası olduğu gibi kalsın"
+msgstr ""
+
+#: includes/HtmlImport.php
+msgid "Hazır HTML almanaklarını ortam kütüphanesinden ya da bilgisayarınızdan seçin. Her biri almanak olarak dizine eklenir. Aynı adlı dosyayı yeniden eklerseniz almanak güncellenir."
 msgstr ""
 
 #: includes/HtmlImport.php
@@ -220,7 +328,15 @@ msgid "I. Çeyrek"
 msgstr ""
 
 #: includes/Blocks.php
+msgid "I. Çeyrek (Oca–Mar)"
+msgstr ""
+
+#: includes/Blocks.php
 msgid "II. Çeyrek"
+msgstr ""
+
+#: includes/Blocks.php
+msgid "II. Çeyrek (Nis–Haz)"
 msgstr ""
 
 #: includes/Blocks.php
@@ -228,10 +344,26 @@ msgid "III. Çeyrek"
 msgstr ""
 
 #: includes/Blocks.php
+msgid "III. Çeyrek (Tem–Eyl)"
+msgstr ""
+
+#: includes/Blocks.php
 msgid "IV. Çeyrek"
 msgstr ""
 
-#: templates/single.php
+#: includes/Blocks.php
+msgid "IV. Çeyrek (Eki–Ara)"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Kapsam"
+msgstr ""
+
+#: includes/Blocks.php
+msgid "Kapsam:"
+msgstr ""
+
+#: includes/Page.php templates/single.php
 msgid "Kardeş Dosyalar"
 msgstr ""
 
@@ -251,8 +383,16 @@ msgstr ""
 msgid "Kart türü"
 msgstr ""
 
+#: assets/js/editor.js
+msgid "Kaynak notu"
+msgstr ""
+
 #: includes/PostType.php
 msgid "Kaynakça"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Kimlik (ör. fn-1)"
 msgstr ""
 
 #: templates/header.php
@@ -292,6 +432,14 @@ msgid "Menüdeki ad"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Metin"
+msgstr ""
+
+#: includes/HtmlImport.php
+msgid "Nasıl eklensin?"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Numara (ör. Senaryo 01)"
 msgstr ""
 
@@ -328,6 +476,10 @@ msgid "Renk"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Renk (crimson, slate, amber, olive)"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Rozet (kaynak, tarih)"
 msgstr ""
 
@@ -352,11 +504,39 @@ msgid "Sayısal ve Sınıfsal Bilanço"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Sekme"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Sekme adı"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Sekme ekle"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Sekmeyi sil"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Senaryo"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Sil"
+msgstr ""
+
+#: includes/PostType.php assets/js/editor.js
+msgid "Site teması"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Sitede yazı ara"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Sitedeki ayar"
 msgstr ""
 
 #: includes/PostType.php
@@ -365,6 +545,10 @@ msgstr ""
 
 #: includes/PostType.php
 msgid "Sunuş / Editoryal Giriş"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Sütunlar"
 msgstr ""
 
 #: assets/js/editor.js
@@ -380,11 +564,19 @@ msgid "Tablo notu"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Tarih"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Tarih (çeyrek buradan hesaplanır)"
 msgstr ""
 
 #: assets/js/editor.js
 msgid "Tema"
+msgstr ""
+
+#: includes/Blocks.php
+msgid "Tema:"
 msgstr ""
 
 #: assets/js/editor.js
@@ -395,8 +587,20 @@ msgstr ""
 msgid "Tüm Almanaklar"
 msgstr ""
 
+#: includes/Blocks.php
+msgid "Tümü"
+msgstr ""
+
 #: includes/HtmlImport.php
 msgid "Tümünü seç"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Tür"
+msgstr ""
+
+#: includes/Blocks.php
+msgid "Tür:"
 msgstr ""
 
 #: includes/HtmlImport.php
@@ -407,12 +611,20 @@ msgstr ""
 msgid "Vurgulu not (ör. Temel Risk: …)"
 msgstr ""
 
-#: templates/single.php
+#: includes/Page.php templates/single.php
 msgid "Yayın:"
 msgstr ""
 
 #: assets/js/editor.js
 msgid "Yayıncı"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Yazar"
+msgstr ""
+
+#: includes/Blocks.php
+msgid "Yazar:"
 msgstr ""
 
 #: templates/header.php
@@ -421,6 +633,10 @@ msgstr ""
 
 #: templates/header.php
 msgid "Yazı boyutunu küçült"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Yazı ekle"
 msgstr ""
 
 #: includes/PostType.php
@@ -451,6 +667,10 @@ msgstr ""
 msgid "eklendi (yeniden seçerseniz güncellenir)"
 msgstr ""
 
+#: includes/Blocks.php
+msgid "kayıt gösteriliyor"
+msgstr ""
+
 #: templates/single.php
 msgid "~%d dk"
 msgstr ""
@@ -472,11 +692,27 @@ msgid "Örnek: 13 – 30 Ocak 2026"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Özet"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Üst etiket"
 msgstr ""
 
 #: assets/js/editor.js
+msgid "Üst sınır (0: otomatik)"
+msgstr ""
+
+#: assets/js/editor.js
 msgid "Üst yazı"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "Üstte görünen"
+msgstr ""
+
+#: assets/js/editor.js
+msgid "İkinci değer (ikili grafik)"
 msgstr ""
 
 #: includes/Blocks.php assets/js/editor.js
@@ -491,7 +727,7 @@ msgstr ""
 msgid "İlk sütun sıra numarası"
 msgstr ""
 
-#: templates/single.php
+#: includes/Page.php templates/single.php
 msgid "İnceleme Dönemi:"
 msgstr ""
 
@@ -499,7 +735,11 @@ msgstr ""
 msgid "İnceleme dönemi"
 msgstr ""
 
-#: templates/single.php
+#: includes/Page.php templates/single.php
 msgid "İçindekiler"
+msgstr ""
+
+#: includes/Blocks.php
+msgid "→ Yazıyı oku"
 msgstr ""
 

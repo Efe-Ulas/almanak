@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.0] - 2026-12-26
+
+### Added
+- HTML almanacs are converted into editable block posts (or kept as they are). Images inside the file go to the media library.
+- Chart, archive and footnote blocks; chronology and archive filters and search.
+- "Site theme" appearance, for the whole site (Settings → Reading) or one almanac.
+
+### Changed
+- No bundled fonts: the theme's fonts are used.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added

@@ -5,3 +5,6 @@
 .almanak-row > * { flex: 1 1 140px; min-width: 0; }
 .almanak-row > button { flex: 0 0 auto; }
 .almanak-hint { font-size: 12px; opacity: .7; margin: 0; }
+.almanak-row-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.almanak-rows > * + * { margin-top: 4px; }
+.almanak-rows { max-height: 420px; overflow: auto; }

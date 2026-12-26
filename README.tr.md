@@ -10,7 +10,16 @@ WordPress 7.0+, PHP 8.3+
 
 ## Hazır HTML almanakları yükleme
 
-**Almanaklar → HTML Yükle** ekranında dosyaları ortam kütüphanesinden ya da bilgisayarınızdan seçin (birden fazla olabilir). Her biri `/almanak/dosya-adi/` adresinde olduğu gibi yayımlanır ve `/almanaklar/` dizinine girer; dosyalar arasındaki bağlantılar yeni adreslere çevrilir. Aynı adlı dosyayı yeniden yüklemek günceller. Yalnızca "filtrelenmemiş HTML" yetkisi olanlar (yöneticiler ve editörler) yükleyebilir. Bu sayfalarda temanın üst/alt bilgisi görünmez; istatistik gibi eklenti kodları çalışır.
+**Almanaklar → HTML Yükle** ekranında dosyaları ortam kütüphanesinden ya da bilgisayarınızdan seçin (birden fazla olabilir).
+
+- **Düzenlenebilir yazıya dönüştür (önerilen):** bölümler, kartlar, tablolar, grafikler, kronoloji, arşiv ve dipnotlar bloklara çevrilir. Tanınmayan parça "Özel HTML" bloğu olarak kalır.
+- **Olduğu gibi:** sayfa kendi tasarımıyla gösterilir; tema uygulanmaz.
+
+Aynı adlı dosyayı yeniden eklemek içeriği dosyadakiyle değiştirir. Yalnızca "filtrelenmemiş HTML" yetkisi olanlar yükleyebilir.
+
+## Görünüm
+
+**Ayarlar → Okuma → Almanak görünümü:** *Almanak tasarımı* ya da *Site teması*. Her almanak için editördeki künyeden ayrıca seçilebilir. Fontlar temadan gelir; Almanak tasarımında yalnızca blok temaların bildirdiği fontlar alınabilir, klasik temalarda sistem fontu kullanılır. Site temasında `/almanaklar/` temanın arşiv şablonunu kullanır; kartlı dizin için bir sayfaya "Almanak Dizini" bloğunu ekleyin.
 
 ## Kullanım
 
@@ -21,10 +30,6 @@ WordPress 7.0+, PHP 8.3+
 
 Eklenti silindiğinde almanaklar veritabanında kalır.
 
-## Sırada
-
-Grafik bloğu, arşiv bloğu, kronoloji ve arşiv filtreleri; ardından mevcut HTML almanakların içe aktarılması.
-
 ## Geliştirme
 
 ```sh
@@ -34,4 +39,4 @@ php tools/extract-strings.php && python3 tools/build-catalog.py   # İngilizcesi
 
 Sürüm: sürümü yükseltin, CHANGELOG'a yazın, `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
-Yazı tipleri (Newsreader, Inter, IBM Plex Mono) SIL OFL 1.1 lisanslıdır. Eklenti GPL-3.0-or-later.
+Eklenti GPL-3.0-or-later.

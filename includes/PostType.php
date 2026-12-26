@@ -12,7 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 final readonly class PostType {
 	public const TYPE    = 'almanak';
 	public const IN_HOME = 'almanak_in_home';
-	public const META    = [ 'almanak_year', 'almanak_period', 'almanak_publisher', 'almanak_kicker' ];
+	public const STYLE   = 'almanak_style';
+	public const META    = [ 'almanak_year', 'almanak_period', 'almanak_publisher', 'almanak_kicker', 'almanak_style' ];
 
 	public function register(): void {
 		add_action( 'init', [ $this, 'register_type' ] );
@@ -95,6 +96,19 @@ final readonly class PostType {
 					checked( (bool) get_option( self::IN_HOME ), true, false ),
 					esc_html__( 'Ana sayfa ve RSS akışında yazılarla birlikte göster', 'almanak' )
 				);
+			},
+			'reading'
+		);
+		register_setting( 'reading', self::STYLE, [ 'type' => 'string', 'default' => 'design', 'sanitize_callback' => static fn( $v ): string => 'theme' === $v ? 'theme' : 'design' ] );
+		add_settings_field(
+			self::STYLE,
+			__( 'Almanak görünümü', 'almanak' ),
+			static function (): void {
+				$value = get_option( self::STYLE, 'design' );
+				foreach ( [ 'design' => __( 'Almanak tasarımı (kendi başlığı, yan içindekiler, koyu görünüm)', 'almanak' ), 'theme' => __( 'Site teması', 'almanak' ) ] as $key => $label ) {
+					printf( '<p><label><input type="radio" name="%1$s" value="%2$s" %3$s /> %4$s</label></p>', esc_attr( self::STYLE ), esc_attr( $key ), checked( $value, $key, false ), esc_html( $label ) );
+				}
+				echo '<p class="description">' . esc_html__( '"Olduğu gibi" yüklenen HTML sayfaları her zaman kendi tasarımıyla görünür.', 'almanak' ) . '</p>';
 			},
 			'reading'
 		);

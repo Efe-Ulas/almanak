@@ -35,6 +35,55 @@
 
 	const block = (name, settings) => registerBlockType('almanak/' + name, Object.assign({ apiVersion: 3, category: 'almanak', supports: { html: false }, save: () => null }, settings));
 
+	// A list of small records, edited row by row. fields: [key, label]; the first one names the row.
+	function Rows({ items, fields, onChange, addLabel }) {
+		const [open, setOpen] = useState(-1);
+		const change = (i, key, value) => onChange(items.map((item, n) => (n === i ? Object.assign({}, item, { [key]: value }) : item)));
+		return el('div', { className: 'almanak-rows' },
+			items.map((item, i) => el('div', { key: i },
+				el('div', { className: 'almanak-row-head' },
+					el(Button, { variant: 'link', onClick: () => setOpen(open === i ? -1 : i), 'aria-expanded': open === i }, (i + 1) + '. ' + String(item[fields[0][0]] || '…').replace(/<[^>]*>/g, '').slice(0, 90)),
+					el(Button, { icon: 'trash', label: __('Sil', 'almanak'), onClick: () => { setOpen(-1); onChange(items.filter((_, n) => n !== i)); } })),
+				open === i && el('div', { className: 'almanak-row' }, fields.map(([key, label]) => el(TextControl, { key, label, value: item[key] || '', onChange: (v) => change(i, key, v), __nextHasNoMarginBottom: true, __next40pxDefaultSize: true }))))),
+			el(Button, { variant: 'secondary', onClick: () => { onChange(items.concat([{}])); setOpen(items.length); } }, addLabel || __('Ekle', 'almanak')));
+	}
+
+	block('chart', {
+		title: __('Almanak Grafiği', 'almanak'),
+		icon: 'chart-bar',
+		edit: (props) => {
+			const tabs = props.attributes.tabs;
+			const setTab = (i, key, value) => props.setAttributes({ tabs: tabs.map((t, n) => (n === i ? Object.assign({}, t, { [key]: value }) : t)) });
+			const input = (i, key, label) => el(TextControl, { label, value: tabs[i][key] || '', onChange: (v) => setTab(i, key, v), __nextHasNoMarginBottom: true, __next40pxDefaultSize: true });
+			return box(__('Grafik', 'almanak'),
+				...tabs.map((tab, i) => el(PanelBody, { key: i, title: tab.name || __('Sekme', 'almanak') + ' ' + (i + 1), initialOpen: false },
+					input(i, 'name', __('Sekme adı', 'almanak')),
+					input(i, 'title', __('Grafik başlığı', 'almanak')),
+					input(i, 'note', __('Kaynak notu', 'almanak')),
+					el('div', { className: 'almanak-row' }, input(i, 'min', __('Alt sınır', 'almanak')), input(i, 'max', __('Üst sınır (0: otomatik)', 'almanak'))),
+					el('p', null, el('strong', null, __('Sütunlar', 'almanak'))),
+					el(Rows, { items: tab.rows || [], onChange: (v) => setTab(i, 'rows', v), fields: [['label', __('Etiket', 'almanak')], ['value', __('Değer', 'almanak')], ['value2', __('İkinci değer (ikili grafik)', 'almanak')], ['text', __('Üstte görünen', 'almanak')], ['sub', __('Alt yazı', 'almanak')], ['tone', __('Renk (crimson, slate, amber, olive)', 'almanak')]] }),
+					el('p', null, el('strong', null, __('Gösterge açıklamaları', 'almanak'))),
+					el(Rows, { items: tab.legend || [], onChange: (v) => setTab(i, 'legend', v), fields: [['text', __('Açıklama', 'almanak')], ['tone', __('Renk (crimson, slate, amber, olive)', 'almanak')]] }),
+					el(Button, { isDestructive: true, variant: 'link', onClick: () => props.setAttributes({ tabs: tabs.filter((_, n) => n !== i) }) }, __('Sekmeyi sil', 'almanak')))),
+				el(Button, { variant: 'secondary', onClick: () => props.setAttributes({ tabs: tabs.concat([{ name: '', rows: [], legend: [] }]) }) }, __('Sekme ekle', 'almanak')));
+		},
+	});
+
+	block('archive', {
+		title: __('Almanak Arşivi', 'almanak'),
+		icon: 'archive',
+		edit: (props) => box(__('Arşiv (arama ve filtreler sayfada kendiliğinden oluşur)', 'almanak'),
+			el(Rows, { items: props.attributes.items, onChange: (items) => props.setAttributes({ items }), addLabel: __('Yazı ekle', 'almanak'), fields: [['title', __('Başlık', 'almanak')], ['url', __('Adres', 'almanak')], ['date', __('Tarih', 'almanak')], ['author', __('Yazar', 'almanak')], ['desc', __('Özet', 'almanak')], ['theme', __('Tema', 'almanak')], ['kind', __('Tür', 'almanak')], ['rel', __('Kapsam', 'almanak')]] })),
+	});
+
+	block('notes', {
+		title: __('Almanak Dipnotları', 'almanak'),
+		icon: 'editor-ol',
+		edit: (props) => box(__('Dipnotlar', 'almanak'),
+			el(Rows, { items: props.attributes.items, onChange: (items) => props.setAttributes({ items }), addLabel: __('Dipnot ekle', 'almanak'), fields: [['text', __('Metin', 'almanak')], ['id', __('Kimlik (ör. fn-1)', 'almanak')]] })),
+	});
+
 	block('section', {
 		title: __('Almanak Bölümü', 'almanak'),
 		icon: 'book',
@@ -97,7 +146,8 @@
 			el('div', { className: 'almanak-row' },
 				field(props, 'date', __('Tarih (çeyrek buradan hesaplanır)', 'almanak'), { type: 'date' }),
 				field(props, 'dateLabel', __('Görünen tarih (isteğe bağlı)', 'almanak'), { help: __('Örnek: 13 – 30 Ocak 2026', 'almanak') }),
-				field(props, 'topic', __('Tema', 'almanak'))),
+				field(props, 'topic', __('Etiket', 'almanak')),
+				field(props, 'group', __('Filtre teması', 'almanak'))),
 			field(props, 'title', __('Olay başlığı', 'almanak')),
 			inner({ template: [['core/paragraph']] })),
 	});
@@ -105,6 +155,7 @@
 	block('card', {
 		title: __('Almanak Kartı', 'almanak'),
 		icon: 'index-card',
+		supports: { html: false, anchor: true },
 		save,
 		edit: (props) => {
 			const variant = props.attributes.variant;
@@ -178,6 +229,11 @@
 			input('almanak_year', __('Yıl', 'almanak'), __('Dizin ve kardeş dosyalar yıla göre gruplanır.', 'almanak')),
 			input('almanak_period', __('İnceleme dönemi', 'almanak')),
 			input('almanak_publisher', __('Yayıncı', 'almanak'), __('Boşsa yazar adı gösterilir.', 'almanak')),
+			select(meta.almanak_style || '', __('Görünüm', 'almanak'), [
+				{ value: '', label: __('Sitedeki ayar', 'almanak') },
+				{ value: 'design', label: __('Almanak tasarımı', 'almanak') },
+				{ value: 'theme', label: __('Site teması', 'almanak') },
+			], (v) => editPost({ meta: { almanak_style: v } })),
 			input('almanak_kicker', __('Başlık üstü etiket', 'almanak')),
 			el('p', null, __('Başlığın altındaki özet için "Özet" alanını kullanın.', 'almanak')));
 	}

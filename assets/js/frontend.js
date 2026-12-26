@@ -9,11 +9,12 @@
 
 	const toggle = byId('themeToggle');
 	function theme(name) {
+		if (!toggle) { return; }
 		root.setAttribute('data-theme', name);
 		toggle.textContent = name === 'dark' ? '☀ ' + toggle.dataset.light : '☾ ' + toggle.dataset.dark;
 	}
 	theme(store.get('almanak-theme') === 'dark' ? 'dark' : 'light');
-	toggle.addEventListener('click', () => {
+	toggle?.addEventListener('click', () => {
 		const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
 		theme(next);
 		store.set('almanak-theme', next);
@@ -27,14 +28,51 @@
 			content.style.setProperty('--reading-size', size.toFixed(2) + 'rem');
 		}
 	};
-	byId('fontInc').addEventListener('click', () => resize(0.06));
-	byId('fontDec').addEventListener('click', () => resize(-0.06));
+	byId('fontInc')?.addEventListener('click', () => resize(0.06));
+	byId('fontDec')?.addEventListener('click', () => resize(-0.06));
+
+	// Chart tabs.
+	document.querySelectorAll('.chart-panel').forEach((panel) => {
+		panel.querySelectorAll('.chart-tab').forEach((tab) => tab.addEventListener('click', () => {
+			panel.querySelectorAll('.chart-tab').forEach((t) => t.classList.toggle('active', t === tab));
+			panel.querySelectorAll('[data-pane]').forEach((p) => { p.hidden = p.dataset.pane !== tab.dataset.tab; });
+		}));
+	});
+
+	// Chronology and archive filters: a row per data attribute, plus the archive's search box.
+	document.querySelectorAll('.almanak-filterable').forEach((box) => {
+		const items = Array.from(box.querySelectorAll('.timeline-item, .archive-card'));
+		const chosen = {};
+		let query = '';
+		const fold = (text) => text.toLocaleLowerCase('tr-TR');
+		const apply = () => {
+			let shown = 0;
+			items.forEach((item) => {
+				const visible = Object.keys(chosen).every((key) => !chosen[key] || (item.dataset[key] || '') === chosen[key])
+					&& (!query || fold(item.textContent).includes(query));
+				item.classList.toggle('hidden', !visible);
+				shown += visible ? 1 : 0;
+			});
+			const counter = box.querySelector('.almanak-shown');
+			if (counter) { counter.textContent = shown; }
+		};
+		box.querySelectorAll('.filter-row[data-filter]').forEach((row) => {
+			row.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+				chosen[row.dataset.filter] = button.dataset.value;
+				row.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === button));
+				apply();
+			}));
+		});
+		const search = box.querySelector('input[type="search"]');
+		if (search) { search.addEventListener('input', () => { query = fold(search.value.trim()); apply(); }); }
+	});
 
 	const links = Array.from(document.querySelectorAll('#tocList a'));
 	const targets = links.map((a) => byId(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
 	function onScroll() {
 		const height = root.scrollHeight - window.innerHeight;
-		byId('progressBar').style.width = (height > 0 ? Math.min(100, (window.scrollY / height) * 100) : 0) + '%';
+		const bar = byId('progressBar');
+		if (bar) bar.style.width = (height > 0 ? Math.min(100, (window.scrollY / height) * 100) : 0) + '%';
 		let current = targets[0] ? targets[0].id : '';
 		targets.forEach((el) => { if (el.getBoundingClientRect().top <= 130) { current = el.id; } });
 		links.forEach((a) => a.classList.toggle('active', decodeURIComponent(a.hash.slice(1)) === current));

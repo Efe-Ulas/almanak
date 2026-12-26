@@ -14,10 +14,26 @@ final readonly class Page {
 		add_filter( 'template_include', [ $this, 'template' ], 99 );
 		add_filter( 'comments_template', [ $this, 'comments' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'assets' ], PHP_INT_MAX );
+		add_filter( 'the_content', [ $this, 'embed' ], 30 );
 	}
 
+	/** Whether this request is drawn with the almanac's own full-page design. */
 	private static function active(): bool {
-		return is_singular( PostType::TYPE ) || is_post_type_archive( PostType::TYPE );
+		if ( is_post_type_archive( PostType::TYPE ) ) {
+			return ! self::in_theme();
+		}
+		return is_singular( PostType::TYPE ) && ( self::is_upload() || ! self::in_theme( (int) get_queried_object_id() ) );
+	}
+
+	/** The site-wide choice, which one almanac may override. */
+	public static function in_theme( int $post_id = 0 ): bool {
+		$own = $post_id ? (string) get_post_meta( $post_id, 'almanak_style', true ) : '';
+		return 'theme' === ( $own ?: get_option( PostType::STYLE, 'design' ) );
+	}
+
+	/** An uploaded HTML page kept as it is; it always keeps its own design. */
+	private static function is_upload(): bool {
+		return metadata_exists( 'post', (int) get_queried_object_id(), HtmlImport::HTML ) && ! post_password_required( get_queried_object_id() );
 	}
 
 	public function template( string $template ): string {
@@ -25,7 +41,7 @@ final readonly class Page {
 			return $template;
 		}
 		// A password protected upload falls back to the normal template, which asks for the password.
-		if ( is_singular() && metadata_exists( 'post', (int) get_queried_object_id(), HtmlImport::HTML ) && ! post_password_required( get_queried_object_id() ) ) {
+		if ( is_singular() && self::is_upload() ) {
 			return ALMANAK_PLUGIN_DIR . 'templates/html.php';
 		}
 		return ALMANAK_PLUGIN_DIR . 'templates/' . ( is_singular() ? 'single' : 'archive' ) . '.php';
@@ -33,15 +49,48 @@ final readonly class Page {
 
 	/** Block themes have no comments.php, so the almanac brings its own. */
 	public function comments( string $file ): string {
-		return is_singular( PostType::TYPE ) ? ALMANAK_PLUGIN_DIR . 'templates/comments.php' : $file;
+		return is_singular( PostType::TYPE ) && self::active() ? ALMANAK_PLUGIN_DIR . 'templates/comments.php' : $file;
+	}
+
+	/** Inside the site theme the content brings its subtitle, facts, table of contents and sibling links along. */
+	public function embed( string $content ): string {
+		if ( ! is_singular( PostType::TYPE ) || self::active() || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() || post_password_required() ) {
+			return $content;
+		}
+		$post = get_post();
+		$head = has_excerpt( $post ) ? '<p class="almanak-lead">' . esc_html( $post->post_excerpt ) . '</p>' : '';
+		$meta = '';
+		foreach ( [ 'period' => __( 'İnceleme Dönemi:', 'almanak' ), 'publisher' => __( 'Yayın:', 'almanak' ) ] as $key => $label ) {
+			$value = (string) get_post_meta( $post->ID, 'almanak_' . $key, true );
+			$meta .= '' === $value ? '' : '<span><strong>' . esc_html( $label ) . '</strong> ' . esc_html( $value ) . '</span>';
+		}
+		$head .= $meta ? '<p class="almanak-meta">' . $meta . '</p>' : '';
+
+		$toc = '';
+		foreach ( self::contents( $post->post_content ) as $item ) {
+			$toc .= '<li><a href="#' . esc_attr( $item['id'] ) . '">' . esc_html( $item['title'] ) . '</a></li>';
+		}
+		$head .= $toc ? '<details class="almanak-contents"><summary>' . esc_html__( 'İçindekiler', 'almanak' ) . '</summary><ul>' . $toc . '</ul></details>' : '';
+
+		$siblings = '';
+		foreach ( self::siblings( $post->ID ) as $sibling ) {
+			$siblings .= '<li><a href="' . esc_url( get_permalink( $sibling ) ) . '">' . esc_html( get_the_title( $sibling ) ) . '</a></li>';
+		}
+		$siblings = $siblings ? '<p><strong>' . esc_html__( 'Kardeş Dosyalar', 'almanak' ) . '</strong></p><ul>' . $siblings . '</ul>' : '';
+
+		return '<div class="almanak-embed alignwide"><div class="article-content">' . $head . $content . $siblings . '</div></div>';
 	}
 
 	/** The almanac replaces the theme's page, so the theme's own styles are removed to keep them from leaking in. */
 	public function assets(): void {
 		if ( ! self::active() ) {
+			if ( is_singular( PostType::TYPE ) ) {
+				wp_enqueue_style( 'almanak-embed', ALMANAK_PLUGIN_URL . 'assets/css/embed.css', [], ALMANAK_VERSION );
+				self::script();
+			}
 			return;
 		}
-		if ( is_singular() && metadata_exists( 'post', (int) get_queried_object_id(), HtmlImport::HTML ) && ! post_password_required( get_queried_object_id() ) ) {
+		if ( is_singular() && self::is_upload() ) {
 			self::isolate();
 			return;
 		}
@@ -57,6 +106,38 @@ final readonly class Page {
 		wp_dequeue_style( 'global-styles' );
 		wp_dequeue_style( 'classic-theme-styles' );
 		wp_enqueue_style( 'almanak', ALMANAK_PLUGIN_URL . 'assets/css/almanak.css', [], ALMANAK_VERSION );
+		wp_add_inline_style( 'almanak', self::theme_fonts() );
+		self::script();
+	}
+
+	/**
+	 * The theme's own fonts for the standalone design, whose page does not load the theme's styles.
+	 * Block themes declare them; for other themes the system font is used.
+	 */
+	public static function theme_fonts(): string {
+		$families = [];
+		foreach ( (array) wp_get_global_settings( [ 'typography', 'fontFamilies' ] ) as $origin ) {
+			foreach ( (array) $origin as $font ) {
+				if ( isset( $font['slug'], $font['fontFamily'] ) ) {
+					$families[ $font['slug'] ] = $font['fontFamily'];
+				}
+			}
+		}
+		$resolve = static function ( array $path ) use ( $families ): string {
+			$value = wp_get_global_styles( $path );
+			$value = is_string( $value ) ? $value : '';
+			if ( preg_match( '/font-family(?:\||--)([a-z0-9-]+)/i', $value, $m ) ) {
+				$value = $families[ $m[1] ] ?? '';
+			}
+			return trim( (string) preg_replace( '/[;{}<>]|var\(.*/', '', $value ) );
+		};
+		$body    = $resolve( [ 'typography', 'fontFamily' ] );
+		$heading = $resolve( [ 'elements', 'heading', 'typography', 'fontFamily' ] ) ?: $body;
+		$css     = ( $body ? '--almanak-body-font:' . $body . ';' : '' ) . ( $heading ? '--almanak-heading-font:' . $heading . ';' : '' );
+		return $css ? 'html.almanak-page{' . $css . '}' : '';
+	}
+
+	private static function script(): void {
 		wp_enqueue_script( 'almanak', ALMANAK_PLUGIN_URL . 'assets/js/frontend.js', [], ALMANAK_VERSION, [ 'strategy' => 'defer', 'in_footer' => true ] );
 	}
 
@@ -124,7 +205,15 @@ final readonly class Page {
 
 	public static function footnote_count( int $post_id ): int {
 		$notes = json_decode( (string) get_post_meta( $post_id, 'footnotes', true ), true );
-		return is_array( $notes ) ? count( $notes ) : 0;
+		$count = is_array( $notes ) ? count( $notes ) : 0;
+		$walk  = static function ( array $blocks ) use ( &$walk, &$count ): void {
+			foreach ( $blocks as $block ) {
+				$count += 'almanak/notes' === $block['blockName'] ? count( $block['attrs']['items'] ?? [] ) : 0;
+				$walk( $block['innerBlocks'] );
+			}
+		};
+		$walk( parse_blocks( (string) get_post_field( 'post_content', $post_id ) ) );
+		return $count;
 	}
 
 	/** Other published almanacs of the same year. */
