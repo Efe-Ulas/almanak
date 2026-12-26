@@ -1,0 +1,504 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_US\n"
+
+#: includes/Blocks.php includes/PostType.php
+msgid "Almanak"
+msgstr "Almanac"
+
+#: includes/PostType.php
+msgid "Almanak Ara"
+msgstr "Search Almanacs"
+
+#: assets/js/editor.js
+msgid "Almanak Bölümü"
+msgstr "Almanac Section"
+
+#: assets/js/editor.js
+msgid "Almanak Dizini"
+msgstr "Almanac Directory"
+
+#: assets/js/editor.js
+msgid "Almanak Kartı"
+msgstr "Almanac Card"
+
+#: assets/js/editor.js
+msgid "Almanak Tablosu"
+msgstr "Almanac Table"
+
+#: includes/PostType.php
+msgid "Almanak bulunamadı."
+msgstr "No almanacs found."
+
+#: includes/HtmlImport.php
+msgid "Almanak dizinini aç"
+msgstr "Open the almanac directory"
+
+#: assets/js/editor.js
+msgid "Almanak künyesi"
+msgstr "Almanac details"
+
+#: includes/PostType.php templates/archive.php
+msgid "Almanaklar"
+msgstr "Almanacs"
+
+#: includes/HtmlImport.php
+msgid "Almanaklara ekle"
+msgstr "Add to almanacs"
+
+#: includes/PostType.php
+msgid "Almanağı Düzenle"
+msgstr "Edit Almanac"
+
+#: includes/PostType.php
+msgid "Almanağı Görüntüle"
+msgstr "View Almanac"
+
+#: assets/js/editor.js
+msgid "Alttaki + ile yeni kart ekleyin."
+msgstr "Use the + below to add a card."
+
+#: assets/js/editor.js
+msgid "Alttaki + ile yeni olay ekleyin."
+msgstr "Use the + below to add an event."
+
+#: includes/PostType.php
+msgid "Ana sayfa ve RSS akışında yazılarla birlikte göster"
+msgstr "Show together with posts on the home page and in the RSS feed"
+
+#: includes/PostType.php
+msgid "Arşiv"
+msgstr "Archive"
+
+#: templates/header.php
+msgid "Açık Mod"
+msgstr "Light mode"
+
+#: assets/js/editor.js
+msgid "Açıklama"
+msgstr "Description"
+
+#: assets/js/editor.js
+msgid "Başlık üstü etiket"
+msgstr "Label above the title"
+
+#: assets/js/editor.js
+msgid "Başlığın altındaki özet için \"Özet\" alanını kullanın."
+msgstr "Use the \"Excerpt\" field for the summary under the title."
+
+#: includes/PostType.php
+msgid "Beş Dinamik"
+msgstr "Five Dynamics"
+
+#: includes/PostType.php
+msgid "Beş Yapısal Dinamik"
+msgstr "Five Structural Dynamics"
+
+#: includes/HtmlImport.php
+msgid "Bilgisayardan"
+msgstr "From your computer"
+
+#: assets/js/editor.js
+msgid "Boşsa yazar adı gösterilir."
+msgstr "The author name is shown if empty."
+
+#: assets/js/editor.js
+msgid "Bu almanak yüklenen HTML dosyasından gösterilir; buradaki metin sayfada görünmez. Güncellemek için dosyayı yeniden yükleyin."
+msgstr "This almanac is shown from the uploaded HTML file; the text here does not appear on the page. Upload the file again to update it."
+
+#: includes/HtmlImport.php
+msgid "Bu işlem için yetkiniz yok."
+msgstr "You are not allowed to do this."
+
+#: assets/js/editor.js
+msgid "Bölüm"
+msgstr "Section"
+
+#: includes/PostType.php
+msgid "Bölüm I"
+msgstr "Part I"
+
+#: includes/PostType.php
+msgid "Bölüm II"
+msgstr "Part II"
+
+#: includes/PostType.php
+msgid "Bölüm III"
+msgstr "Part III"
+
+#: includes/PostType.php
+msgid "Bölüm IV"
+msgstr "Part IV"
+
+#: templates/header.php
+msgid "Bölüm bağlantıları"
+msgstr "Section links"
+
+#: assets/js/editor.js
+msgid "Bölüm başlığı"
+msgstr "Section title"
+
+#: assets/js/editor.js
+msgid "Büyük sayı"
+msgstr "Big number"
+
+#: assets/js/editor.js
+msgid "Dinamik (geniş kutu)"
+msgstr "Dynamic (wide box)"
+
+#: templates/single.php
+msgid "Dipnot:"
+msgstr "Footnotes:"
+
+#: includes/PostType.php
+msgid "Dipnotlar"
+msgstr "Footnotes"
+
+#: assets/js/editor.js
+msgid "Dizin ve kardeş dosyalar yıla göre gruplanır."
+msgstr "The directory and sister dossiers are grouped by year."
+
+#: assets/js/editor.js
+msgid "Doluluk %"
+msgstr "Fill %"
+
+#: templates/header.php
+msgid "Dosya / Almanak"
+msgstr "Dossier / Almanac"
+
+#: includes/HtmlImport.php
+msgid "Dosya yüklenemedi (boyut sınırı aşılmış olabilir)."
+msgstr "The file could not be uploaded (it may exceed the size limit)."
+
+#: includes/PostType.php
+msgid "Dört Çeyrekte Kronoloji"
+msgstr "Chronology in Four Quarters"
+
+#: assets/js/editor.js
+msgid "Etiket"
+msgstr "Label"
+
+#: assets/js/editor.js
+msgid "Eşik"
+msgstr "Threshold"
+
+#: assets/js/editor.js
+msgid "Eşik veya senaryo kartlarını yan yana dizer."
+msgstr "Places threshold or scenario cards side by side."
+
+#: includes/PostType.php
+msgid "Gelecek Yıl Perspektifi"
+msgstr "Outlook for Next Year"
+
+#: assets/js/editor.js
+msgid "Görünen değer"
+msgstr "Shown value"
+
+#: assets/js/editor.js
+msgid "Görünen tarih (isteğe bağlı)"
+msgstr "Shown date (optional)"
+
+#: includes/HtmlImport.php
+msgid "HTML Yükle"
+msgstr "Upload HTML"
+
+#: includes/HtmlImport.php
+msgid "Hazır HTML almanaklarını ortam kütüphanesinden ya da bilgisayarınızdan seçin. Her biri olduğu gibi yayımlanır ve dizine eklenir. Aynı adlı dosyayı yeniden eklerseniz almanak güncellenir."
+msgstr "Choose ready-made HTML almanacs from the media library or your computer. Each is published as it is and added to the directory. Adding a file with the same name again updates the almanac."
+
+#: includes/HtmlImport.php
+msgid "Hemen yayımla"
+msgstr "Publish immediately"
+
+#: includes/Page.php
+msgid "Henüz yayımlanmış almanak yok."
+msgstr "No almanacs have been published yet."
+
+#: includes/Blocks.php
+msgid "I. Çeyrek"
+msgstr "Q1"
+
+#: includes/Blocks.php
+msgid "II. Çeyrek"
+msgstr "Q2"
+
+#: includes/Blocks.php
+msgid "III. Çeyrek"
+msgstr "Q3"
+
+#: includes/Blocks.php
+msgid "IV. Çeyrek"
+msgstr "Q4"
+
+#: templates/single.php
+msgid "Kardeş Dosyalar"
+msgstr "Sister Dossiers"
+
+#: assets/js/editor.js
+msgid "Kart"
+msgstr "Card"
+
+#: assets/js/editor.js
+msgid "Kart Sırası (3 sütun)"
+msgstr "Card Row (3 columns)"
+
+#: assets/js/editor.js
+msgid "Kart başlığı"
+msgstr "Card title"
+
+#: assets/js/editor.js
+msgid "Kart türü"
+msgstr "Card type"
+
+#: includes/PostType.php
+msgid "Kaynakça"
+msgstr "Sources"
+
+#: templates/header.php
+msgid "Koyu Mod"
+msgstr "Dark mode"
+
+#: includes/PostType.php assets/js/editor.js
+msgid "Kronoloji"
+msgstr "Chronology"
+
+#: assets/js/editor.js
+msgid "Kronoloji Olayı"
+msgstr "Chronology Event"
+
+#: assets/js/editor.js
+msgid "Kutu başlığı (boşsa \"İlgili Okumalar\")"
+msgstr "Box title (\"Related Reading\" if empty)"
+
+#: assets/js/editor.js
+msgid "Köşe etiketi"
+msgstr "Corner tag"
+
+#: assets/js/editor.js
+msgid "Kırmızı"
+msgstr "Red"
+
+#: assets/js/editor.js
+msgid "Listeden çıkar"
+msgstr "Remove from list"
+
+#: assets/js/editor.js
+msgid "Mavi"
+msgstr "Blue"
+
+#: assets/js/editor.js
+msgid "Menüdeki ad"
+msgstr "Name in the menu"
+
+#: assets/js/editor.js
+msgid "Numara (ör. Senaryo 01)"
+msgstr "Number (e.g. Scenario 01)"
+
+#: templates/single.php
+msgid "Okuma Süresi:"
+msgstr "Reading time:"
+
+#: assets/js/editor.js
+msgid "Olay"
+msgstr "Event"
+
+#: assets/js/editor.js
+msgid "Olay başlığı"
+msgstr "Event title"
+
+#: includes/HtmlImport.php
+msgid "Ortam dosyası sunucuda okunamadı."
+msgstr "The media file could not be read on the server."
+
+#: includes/HtmlImport.php
+msgid "Ortam kütüphanesinde HTML dosyası yok."
+msgstr "There are no HTML files in the media library."
+
+#: includes/HtmlImport.php
+msgid "Ortam kütüphanesinden"
+msgstr "From the media library"
+
+#: includes/PostType.php
+msgid "Perspektif"
+msgstr "Outlook"
+
+#: assets/js/editor.js
+msgid "Renk"
+msgstr "Colour"
+
+#: assets/js/editor.js
+msgid "Rozet (kaynak, tarih)"
+msgstr "Badge (source, date)"
+
+#: assets/js/editor.js
+msgid "Sayı Kartları"
+msgstr "Stat Cards"
+
+#: assets/js/editor.js
+msgid "Sayı Kartı"
+msgstr "Stat Card"
+
+#: assets/js/editor.js
+msgid "Sayı kartı"
+msgstr "Stat card"
+
+#: includes/PostType.php
+msgid "Sayısal Bilanço"
+msgstr "Figures"
+
+#: includes/PostType.php
+msgid "Sayısal ve Sınıfsal Bilanço"
+msgstr "The Year in Figures and Class"
+
+#: assets/js/editor.js
+msgid "Senaryo"
+msgstr "Scenario"
+
+#: assets/js/editor.js
+msgid "Sitede yazı ara"
+msgstr "Search posts on this site"
+
+#: includes/PostType.php
+msgid "Sunuş"
+msgstr "Foreword"
+
+#: includes/PostType.php
+msgid "Sunuş / Editoryal Giriş"
+msgstr "Foreword / Editorial"
+
+#: assets/js/editor.js
+msgid "Tablo"
+msgstr "Table"
+
+#: assets/js/editor.js
+msgid "Tablo başlığı"
+msgstr "Table title"
+
+#: assets/js/editor.js
+msgid "Tablo notu"
+msgstr "Table note"
+
+#: assets/js/editor.js
+msgid "Tarih (çeyrek buradan hesaplanır)"
+msgstr "Date (sets the quarter)"
+
+#: assets/js/editor.js
+msgid "Tema"
+msgstr "Theme"
+
+#: assets/js/editor.js
+msgid "Turuncu"
+msgstr "Orange"
+
+#: includes/PostType.php templates/footer.php
+msgid "Tüm Almanaklar"
+msgstr "All Almanacs"
+
+#: includes/HtmlImport.php
+msgid "Tümünü seç"
+msgstr "Select all"
+
+#: includes/HtmlImport.php
+msgid "UTF-8 bir HTML dosyası değil."
+msgstr "Not a UTF-8 HTML file."
+
+#: assets/js/editor.js
+msgid "Vurgulu not (ör. Temel Risk: …)"
+msgstr "Highlighted note (e.g. Key risk: …)"
+
+#: templates/single.php
+msgid "Yayın:"
+msgstr "Published by:"
+
+#: assets/js/editor.js
+msgid "Yayıncı"
+msgstr "Publisher"
+
+#: templates/header.php
+msgid "Yazı boyutunu büyüt"
+msgstr "Larger text"
+
+#: templates/header.php
+msgid "Yazı boyutunu küçült"
+msgstr "Smaller text"
+
+#: includes/PostType.php
+msgid "Yeni Almanak"
+msgstr "New Almanac"
+
+#: includes/PostType.php
+msgid "Yeni Almanak Ekle"
+msgstr "Add New Almanac"
+
+#: assets/js/editor.js
+msgid "Yeşil"
+msgstr "Green"
+
+#: templates/comments.php
+msgid "Yorumlar"
+msgstr "Comments"
+
+#: assets/js/editor.js
+msgid "Yıl"
+msgstr "Year"
+
+#: includes/PostType.php
+msgid "Yıl Arşivi"
+msgstr "Archive of the Year"
+
+#: includes/HtmlImport.php
+msgid "eklendi (yeniden seçerseniz güncellenir)"
+msgstr "added (select again to update)"
+
+#: templates/single.php
+msgid "~%d dk"
+msgstr "~%d min"
+
+#: assets/js/editor.js
+msgid "Çubuk adı"
+msgstr "Bar name"
+
+#: assets/js/editor.js
+msgid "Çubuk ekle"
+msgstr "Add bar"
+
+#: assets/js/editor.js
+msgid "Çubuğu sil"
+msgstr "Remove bar"
+
+#: assets/js/editor.js
+msgid "Örnek: 13 – 30 Ocak 2026"
+msgstr "Example: 13 – 30 January 2026"
+
+#: assets/js/editor.js
+msgid "Üst etiket"
+msgstr "Label above"
+
+#: assets/js/editor.js
+msgid "Üst yazı"
+msgstr "Text above"
+
+#: includes/Blocks.php assets/js/editor.js
+msgid "İlgili Okumalar"
+msgstr "Related Reading"
+
+#: assets/js/editor.js
+msgid "İlgili okumalar"
+msgstr "Related reading"
+
+#: assets/js/editor.js
+msgid "İlk sütun sıra numarası"
+msgstr "First column is a row number"
+
+#: templates/single.php
+msgid "İnceleme Dönemi:"
+msgstr "Period:"
+
+#: assets/js/editor.js
+msgid "İnceleme dönemi"
+msgstr "Period covered"
+
+#: templates/single.php
+msgid "İçindekiler"
+msgstr "Contents"

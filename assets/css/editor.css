@@ -1,0 +1,7 @@
+.almanak-box { border: 1px solid #c8beb0; border-radius: 6px; padding: 12px 14px; margin-block: 16px; }
+.almanak-box-title { font: 600 11px/1.4 monospace; text-transform: uppercase; letter-spacing: .08em; color: #8c1d24; margin-bottom: 8px; }
+.almanak-box > * + * { margin-top: 8px; }
+.almanak-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.almanak-row > * { flex: 1 1 140px; min-width: 0; }
+.almanak-row > button { flex: 0 0 auto; }
+.almanak-hint { font-size: 12px; opacity: .7; margin: 0; }

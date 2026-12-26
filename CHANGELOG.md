@@ -1,0 +1,11 @@
+# Changelog
+
+## [0.1.0] - 2026-12-26
+
+### Added
+- "Almanak" post type with its own address (`/almanak/...`) and directory (`/almanaklar/`, also a block).
+- New almanacs start with a skeleton of sections.
+- Blocks: section, stat cards, table, chronology, cards (dynamic, threshold, scenario), related reading.
+- Full-page design with section menu, table of contents, sibling almanacs, text size and dark mode.
+- "HTML Yükle": ready-made HTML almanacs, from the media library or your computer, are published as they are and listed in the directory.
+- Update notifications from GitHub releases. Turkish and English.
