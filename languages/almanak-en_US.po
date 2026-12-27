@@ -7,6 +7,10 @@ msgstr ""
 msgid "\"Olduğu gibi\" yüklenen HTML sayfaları her zaman kendi tasarımıyla görünür."
 msgstr "HTML pages uploaded \"as is\" always keep their own design."
 
+#: includes/Page.php
+msgid "%s Almanakları"
+msgstr "%s Almanacs"
+
 #: assets/js/editor.js
 msgid "Adres"
 msgstr "Address"
@@ -350,10 +354,6 @@ msgstr "Scope"
 #: includes/Blocks.php
 msgid "Kapsam:"
 msgstr "Scope:"
-
-#: includes/Page.php templates/single.php
-msgid "Kardeş Dosyalar"
-msgstr "Sister Dossiers"
 
 #: assets/js/editor.js
 msgid "Kart"

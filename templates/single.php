@@ -56,7 +56,7 @@ require __DIR__ . '/header.php';
 		<?php endif; ?>
 		<?php if ( $almanak_siblings ) : ?>
 			<div class="toc-archive-box">
-				<strong><?php esc_html_e( 'Kardeş Dosyalar', 'almanak' ); ?></strong>
+				<strong><?php echo esc_html( Page::siblings_heading( $almanak_post->ID ) ); ?></strong>
 				<?php foreach ( $almanak_siblings as $almanak_sibling ) : ?>
 					<a class="toc-sibling-link" href="<?php echo esc_url( get_permalink( $almanak_sibling ) ); ?>">→ <?php echo esc_html( get_the_title( $almanak_sibling ) ); ?></a><br>
 				<?php endforeach; ?>

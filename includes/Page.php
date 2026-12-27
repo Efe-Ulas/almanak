@@ -92,7 +92,7 @@ final readonly class Page {
 		foreach ( self::siblings( $post->ID ) as $sibling ) {
 			$siblings .= '<li><a href="' . esc_url( get_permalink( $sibling ) ) . '">' . esc_html( get_the_title( $sibling ) ) . '</a></li>';
 		}
-		$siblings = $siblings ? '<p><strong>' . esc_html__( 'Kardeş Dosyalar', 'almanak' ) . '</strong></p><ul>' . $siblings . '</ul>' : '';
+		$siblings = $siblings ? '<p><strong>' . esc_html( self::siblings_heading( $post->ID ) ) . '</strong></p><ul>' . $siblings . '</ul>' : '';
 
 		return '<div class="almanak-embed"><div class="article-content">' . $head . $content . $siblings . self::adjacent( $post->ID ) . $all . '</div></div>';
 	}
@@ -257,6 +257,13 @@ final readonly class Page {
 			}
 		}
 		return '' === $links ? '' : '<nav class="almanak-adjacent" aria-label="' . esc_attr__( 'Önceki ve sonraki almanak', 'almanak' ) . '">' . $links . '</nav>';
+	}
+
+	/** "2026 Almanakları"; without a year the list is not limited to one, so it is just the others. */
+	public static function siblings_heading( int $post_id ): string {
+		$year = (string) get_post_meta( $post_id, 'almanak_year', true );
+		/* translators: %s: year */
+		return '' === $year ? __( 'Diğer almanaklar', 'almanak' ) : sprintf( __( '%s Almanakları', 'almanak' ), $year );
 	}
 
 	public static function year( \WP_Post $post ): string {

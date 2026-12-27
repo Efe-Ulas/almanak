@@ -22,7 +22,7 @@ T = {
     'Dosya / Almanak': 'Dossier / Almanac', 'Bölüm bağlantıları': 'Section links', 'Yazı boyutunu küçült': 'Smaller text',
     'Yazı boyutunu büyüt': 'Larger text', 'Açık Mod': 'Light mode', 'Koyu Mod': 'Dark mode', 'İnceleme Dönemi:': 'Period:',
     'Yayın:': 'Published by:', 'Dipnot:': 'Footnotes:', 'Okuma Süresi:': 'Reading time:', '~%d dk': '~%d min',
-    'İçindekiler': 'Contents', 'Kardeş Dosyalar': 'Sister Dossiers', 'Yorumlar': 'Comments',
+    'İçindekiler': 'Contents', 'Yorumlar': 'Comments',
     'Kırmızı': 'Red', 'Mavi': 'Blue', 'Turuncu': 'Orange', 'Yeşil': 'Green',
     'Almanak Bölümü': 'Almanac Section', 'Bölüm': 'Section', 'Üst etiket': 'Label above', 'Menüdeki ad': 'Name in the menu',
     'Bölüm başlığı': 'Section title', 'Sayı Kartları': 'Stat Cards', 'Kart Sırası (3 sütun)': 'Card Row (3 columns)',
@@ -108,4 +108,5 @@ T = {
     'Taslak': 'Draft', 'İncelemede': 'Pending review', 'Zamanlanmış': 'Scheduled', 'Özel': 'Private',
     '← Önceki almanak': '← Previous almanac', 'Sonraki almanak →': 'Next almanac →', 'Önceki ve sonraki almanak': 'Previous and next almanac',
     'Diğer almanaklar': 'Other almanacs',
+    '%s Almanakları': '%s Almanacs',
 }

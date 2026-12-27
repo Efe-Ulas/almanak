@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.4] - 2026-12-27
+
+### Changed
+- The list at the bottom is headed with the year ("2026 Almanakları").
+
 ## [0.4.3] - 2026-12-27
 
 ### Added
