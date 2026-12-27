@@ -246,10 +246,16 @@ final readonly class Page {
 		return '' !== $url ? '<img src="' . esc_url( $url ) . '" alt="" loading="lazy">' : '';
 	}
 
-	/** Cards of every published almanac, newest year first. */
+	/** Cards of every published almanac, newest year first. Those who manage others' posts also see unpublished ones. */
 	public static function directory(): string {
 		$years = [];
-		foreach ( Almanac::find( [ 'orderby' => 'title', 'order' => 'ASC' ] ) as $post ) {
+		$labels = current_user_can( 'edit_others_posts' ) ? [
+			'draft'   => __( 'Taslak', 'almanak' ),
+			'pending' => __( 'İncelemede', 'almanak' ),
+			'future'  => __( 'Zamanlanmış', 'almanak' ),
+			'private' => __( 'Özel', 'almanak' ),
+		] : [];
+		foreach ( Almanac::find( [ 'post_status' => array_merge( [ 'publish' ], array_keys( $labels ) ), 'orderby' => 'title', 'order' => 'ASC' ] ) as $post ) {
 			$years[ self::year( $post ) ][] = $post;
 		}
 		if ( ! $years ) {
@@ -261,8 +267,11 @@ final readonly class Page {
 		foreach ( $years as $year => $posts ) {
 			$html .= '<section class="almanak-dir-year"><h2>' . esc_html( (string) $year ) . '</h2><div class="almanak-dir-grid">';
 			foreach ( $posts as $post ) {
-				$html .= '<a class="almanak-dir-card" href="' . esc_url( get_permalink( $post ) ) . '">' . ( get_the_post_thumbnail( $post, 'medium_large' ) ?: self::cover( $post->ID ) )
-					. '<div class="almanak-dir-card-body"><h3>' . esc_html( get_the_title( $post ) ) . '</h3>'
+				$label = $labels[ $post->post_status ] ?? '';
+				// Unpublished ones open as a preview; a private post has an address of its own.
+				$url   = '' !== $label && 'private' !== $post->post_status ? (string) get_preview_post_link( $post ) : (string) get_permalink( $post );
+				$html .= '<a class="almanak-dir-card' . ( '' !== $label ? ' is-unpublished' : '' ) . '" href="' . esc_url( $url ) . '">' . ( get_the_post_thumbnail( $post, 'medium_large' ) ?: self::cover( $post->ID ) )
+					. '<div class="almanak-dir-card-body">' . ( '' !== $label ? '<span class="almanak-dir-status">' . esc_html( $label ) . '</span>' : '' ) . '<h3>' . esc_html( get_the_title( $post ) ) . '</h3>'
 					. ( has_excerpt( $post ) && '' === $post->post_password ? '<p>' . esc_html( $post->post_excerpt ) . '</p>' : '' ) . '</div></a>';
 			}
 			$html .= '</div></section>';

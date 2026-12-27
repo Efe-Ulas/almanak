@@ -555,6 +555,10 @@ msgstr "Date"
 msgid "Tarih (çeyrek buradan hesaplanır)"
 msgstr "Date (sets the quarter)"
 
+#: includes/Page.php
+msgid "Taslak"
+msgstr "Draft"
+
 #: assets/js/editor.js
 msgid "Tema"
 msgstr "Theme"
@@ -643,6 +647,10 @@ msgstr "Year"
 msgid "Yıl Arşivi"
 msgstr "Archive of the Year"
 
+#: includes/Page.php
+msgid "Zamanlanmış"
+msgstr "Scheduled"
+
 #: includes/HtmlImport.php
 msgid "eklendi (yeniden seçerseniz güncellenir)"
 msgstr "added (select again to update)"
@@ -670,6 +678,10 @@ msgstr "Remove bar"
 #: assets/js/editor.js
 msgid "Örnek: 13 – 30 Ocak 2026"
 msgstr "Example: 13 – 30 January 2026"
+
+#: includes/Page.php
+msgid "Özel"
+msgstr "Private"
 
 #: assets/js/editor.js
 msgid "Özet"
@@ -714,6 +726,10 @@ msgstr "Period:"
 #: assets/js/editor.js
 msgid "İnceleme dönemi"
 msgstr "Period covered"
+
+#: includes/Page.php
+msgid "İncelemede"
+msgstr "Pending review"
 
 #: templates/single.php
 msgid "İçindekiler"

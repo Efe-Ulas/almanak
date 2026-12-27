@@ -555,6 +555,10 @@ msgstr ""
 msgid "Tarih (çeyrek buradan hesaplanır)"
 msgstr ""
 
+#: includes/Page.php
+msgid "Taslak"
+msgstr ""
+
 #: assets/js/editor.js
 msgid "Tema"
 msgstr ""
@@ -643,6 +647,10 @@ msgstr ""
 msgid "Yıl Arşivi"
 msgstr ""
 
+#: includes/Page.php
+msgid "Zamanlanmış"
+msgstr ""
+
 #: includes/HtmlImport.php
 msgid "eklendi (yeniden seçerseniz güncellenir)"
 msgstr ""
@@ -669,6 +677,10 @@ msgstr ""
 
 #: assets/js/editor.js
 msgid "Örnek: 13 – 30 Ocak 2026"
+msgstr ""
+
+#: includes/Page.php
+msgid "Özel"
 msgstr ""
 
 #: assets/js/editor.js
@@ -713,6 +725,10 @@ msgstr ""
 
 #: assets/js/editor.js
 msgid "İnceleme dönemi"
+msgstr ""
+
+#: includes/Page.php
+msgid "İncelemede"
 msgstr ""
 
 #: templates/single.php

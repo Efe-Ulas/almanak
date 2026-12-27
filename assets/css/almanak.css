@@ -278,3 +278,5 @@ html.almanak-page[data-theme="dark"] th { background: #262a34; color: #f5f2eb; }
 .almanak-page .chart-scroll { overflow-x: auto; }
 .almanak-page .bc-sub { color: var(--ink-muted); font-weight: 500; }
 @media (max-width: 780px) { .almanak-page .article-content .photo-diptych { grid-template-columns: 1fr; } }
+.almanak-dir-card.is-unpublished { border-style: dashed; }
+.almanak-dir-status { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.72rem; }

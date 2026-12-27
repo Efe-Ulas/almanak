@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.2] - 2026-12-27
+
+### Added
+- Administrators and editors also see draft, pending, scheduled and private almanacs in the directory, labelled.
+
 ## [0.4.1] - 2026-12-27
 
 ### Added
