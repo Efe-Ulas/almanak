@@ -195,9 +195,14 @@
 }
 .almanak-embed .almanak-lead { font-size: 1.15em; opacity: .85; }
 .almanak-embed .almanak-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .85em; border-block: 1px solid var(--border); padding-block: 10px; }
-.almanak-embed .almanak-contents { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 16px; margin-block: 20px; }
-.almanak-embed .almanak-contents summary { cursor: pointer; font-weight: 600; }
-.almanak-embed section { scroll-margin-top: 24px; }
+.almanak-embed .almanak-nav { position: sticky; top: var(--almanak-top, var(--wp-admin--admin-bar--height, 0px)); z-index: 20; background: var(--almanak-surface, var(--wp--preset--color--base, #fff)); border-block: 1px solid var(--border); margin-block: 20px 28px; }
+.almanak-embed .almanak-nav ul { display: flex; gap: 22px; overflow-x: auto; white-space: nowrap; margin: 0; padding: 10px 0; list-style: none; font-size: .88em; }
+.almanak-embed .almanak-nav li { margin: 0; }
+.almanak-embed .almanak-nav a { color: inherit; text-decoration: none; }
+.almanak-embed .almanak-nav a:hover, .almanak-embed .almanak-nav a.active { color: var(--accent); }
+.almanak-embed.almanak-embed .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+@media (min-width: 782px) { .almanak-embed .almanak-nav ul { flex-wrap: wrap; row-gap: 4px; } }
+.almanak-embed section { scroll-margin-top: calc(var(--almanak-top, 32px) + 60px); }
 .almanak-embed .chart-panel { border-width: 1px; border-color: var(--border-strong); padding: 0 16px 16px; }
 .almanak-embed .chart-panel-head { margin-inline: -16px; }
 .almanak-embed .chart-body { padding-top: 16px; }

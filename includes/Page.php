@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** The full-page design of a single almanac and of the /almanaklar/ directory. */
 final readonly class Page {
 	public function register(): void {
+		add_action( 'init', [ $this, 'register_directory_template' ] );
 		add_filter( 'template_include', [ $this, 'template' ], 99 );
 		add_filter( 'comments_template', [ $this, 'comments' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'assets' ], PHP_INT_MAX );
@@ -28,7 +29,7 @@ final readonly class Page {
 	/** The site-wide choice, which one almanac may override. */
 	public static function in_theme( int $post_id = 0 ): bool {
 		$own = $post_id ? (string) get_post_meta( $post_id, 'almanak_style', true ) : '';
-		return 'theme' === ( $own ?: get_option( PostType::STYLE, 'design' ) );
+		return 'theme' === ( $own ?: get_option( PostType::STYLE, 'theme' ) );
 	}
 
 	/** An uploaded HTML page kept as it is; it always keeps its own design. */
@@ -36,7 +37,25 @@ final readonly class Page {
 		return metadata_exists( 'post', (int) get_queried_object_id(), HtmlImport::HTML ) && ! post_password_required( get_queried_object_id() );
 	}
 
+	/** The directory page of a block theme: its own header and footer around the cards. Editable in the site editor. */
+	public function register_directory_template(): void {
+		register_block_template(
+			'almanak//archive-almanak',
+			[
+				'title'   => __( 'Almanak Dizini', 'almanak' ),
+				'content' => '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->'
+					. '<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} --><main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">'
+					. '<!-- wp:query-title {"type":"archive","showPrefix":false,"align":"wide"} /--><!-- wp:almanak/directory /-->'
+					. '</main><!-- /wp:group -->'
+					. '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->',
+			]
+		);
+	}
+
 	public function template( string $template ): string {
+		if ( is_post_type_archive( PostType::TYPE ) && self::in_theme() && ! wp_is_block_theme() ) {
+			return ALMANAK_PLUGIN_DIR . 'templates/archive-theme.php';
+		}
 		if ( is_embed() || ! self::active() ) {
 			return $template;
 		}
@@ -58,7 +77,9 @@ final readonly class Page {
 			return $content;
 		}
 		$post = get_post();
-		$head = has_excerpt( $post ) ? '<p class="almanak-lead">' . esc_html( $post->post_excerpt ) . '</p>' : '';
+		$kicker = (string) get_post_meta( $post->ID, 'almanak_kicker', true );
+		$head   = '' === $kicker ? '' : '<p class="section-label">' . esc_html( $kicker ) . '</p>';
+		$head  .= has_excerpt( $post ) ? '<p class="almanak-lead">' . esc_html( $post->post_excerpt ) . '</p>' : '';
 		$meta = '';
 		foreach ( [ 'period' => __( 'İnceleme Dönemi:', 'almanak' ), 'publisher' => __( 'Yayın:', 'almanak' ) ] as $key => $label ) {
 			$value = (string) get_post_meta( $post->ID, 'almanak_' . $key, true );
@@ -68,9 +89,10 @@ final readonly class Page {
 
 		$toc = '';
 		foreach ( self::contents( $post->post_content ) as $item ) {
-			$toc .= '<li><a href="#' . esc_attr( $item['id'] ) . '">' . esc_html( $item['title'] ) . '</a></li>';
+			$toc .= '<li><a href="#' . esc_attr( $item['id'] ) . '">' . esc_html( $item['label'] ) . '</a></li>';
 		}
-		$head .= $toc ? '<details class="almanak-contents"><summary>' . esc_html__( 'İçindekiler', 'almanak' ) . '</summary><ul>' . $toc . '</ul></details>' : '';
+		// The section menu sits under the title and stays in view while reading.
+		$head .= $toc ? '<nav class="almanak-nav" aria-label="' . esc_attr__( 'Bölüm bağlantıları', 'almanak' ) . '"><ul id="tocList">' . $toc . '</ul></nav>' : '';
 
 		$siblings = '';
 		foreach ( self::siblings( $post->ID ) as $sibling ) {
@@ -78,7 +100,7 @@ final readonly class Page {
 		}
 		$siblings = $siblings ? '<p><strong>' . esc_html__( 'Kardeş Dosyalar', 'almanak' ) . '</strong></p><ul>' . $siblings . '</ul>' : '';
 
-		return '<div class="almanak-embed alignwide"><div class="article-content">' . $head . $content . $siblings . '</div></div>';
+		return '<div class="almanak-embed"><div class="article-content">' . $head . $content . $siblings . '</div></div>';
 	}
 
 	/** The almanac replaces the theme's page, so the theme's own styles are removed to keep them from leaking in. */

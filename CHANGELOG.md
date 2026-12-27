@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0] - 2026-12-27
+
+### Changed
+- Almanacs and the `/almanaklar/` directory now appear inside the site theme by default, like other posts. The section menu sits under the title and stays in view while reading. The standalone design is still a setting.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

@@ -31,7 +31,7 @@ msgstr ""
 msgid "Almanak Dipnotları"
 msgstr ""
 
-#: assets/js/editor.js
+#: includes/Page.php assets/js/editor.js
 msgid "Almanak Dizini"
 msgstr ""
 
@@ -187,7 +187,7 @@ msgstr ""
 msgid "Bölüm IV"
 msgstr ""
 
-#: templates/header.php
+#: includes/Page.php templates/header.php
 msgid "Bölüm bağlantıları"
 msgstr ""
 
@@ -735,7 +735,7 @@ msgstr ""
 msgid "İnceleme dönemi"
 msgstr ""
 
-#: includes/Page.php templates/single.php
+#: templates/single.php
 msgid "İçindekiler"
 msgstr ""
 

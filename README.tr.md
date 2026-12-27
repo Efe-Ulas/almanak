@@ -19,7 +19,7 @@ Aynı adlı dosyayı yeniden eklemek içeriği dosyadakiyle değiştirir. Yalnı
 
 ## Görünüm
 
-**Ayarlar → Okuma → Almanak görünümü:** *Almanak tasarımı* ya da *Site teması*. Her almanak için editördeki künyeden ayrıca seçilebilir. Fontlar temadan gelir; Almanak tasarımında yalnızca blok temaların bildirdiği fontlar alınabilir, klasik temalarda sistem fontu kullanılır. Site temasında `/almanaklar/` temanın arşiv şablonunu kullanır; kartlı dizin için bir sayfaya "Almanak Dizini" bloğunu ekleyin.
+**Ayarlar → Okuma → Almanak görünümü:** *Site teması* (varsayılan) ya da *Almanak tasarımı*. Her almanak için editördeki künyeden ayrıca seçilebilir. Fontlar temadan gelir; Almanak tasarımında yalnızca blok temaların bildirdiği fontlar alınabilir, klasik temalarda sistem fontu kullanılır. Site temasında bölüm menüsü başlığın altında durur; `/almanaklar/` temanın üst ve alt bilgisiyle kartlı dizini gösterir.
 
 ## Kullanım
 

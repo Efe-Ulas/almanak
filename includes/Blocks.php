@@ -292,6 +292,10 @@ final readonly class Blocks {
 
 	public function render_directory(): string {
 		wp_enqueue_style( 'almanak', ALMANAK_PLUGIN_URL . 'assets/css/almanak.css', [], ALMANAK_VERSION );
-		return Page::directory();
+		if ( ! Page::in_theme() ) {
+			return Page::directory();
+		}
+		wp_enqueue_style( 'almanak-embed', ALMANAK_PLUGIN_URL . 'assets/css/embed.css', [], ALMANAK_VERSION );
+		return '<div class="almanak-embed almanak-directory alignwide">' . Page::directory() . '</div>';
 	}
 }

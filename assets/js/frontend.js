@@ -67,6 +67,26 @@
 		if (search) { search.addEventListener('input', () => { query = fold(search.value.trim()); apply(); }); }
 	});
 
+	// In the site theme: keep the section menu below a header that stays on screen, on the page's own background.
+	const menu = document.querySelector('.almanak-nav');
+	if (menu) {
+		let top = byId('wpadminbar') && getComputedStyle(byId('wpadminbar')).position === 'fixed' ? byId('wpadminbar').offsetHeight : 0;
+		document.querySelectorAll('body header, body .site-header, body .wp-block-template-part > *').forEach((el) => {
+			const style = getComputedStyle(el);
+			if (!menu.closest('.almanak-embed').contains(el) && (style.position === 'fixed' || style.position === 'sticky') && el.offsetHeight < 240) {
+				top = Math.max(top, (parseFloat(style.top) || 0) + el.offsetHeight);
+			}
+		});
+		root.style.setProperty('--almanak-top', top + 'px');
+		for (let el = menu; el; el = el.parentElement) {
+			const colour = getComputedStyle(el).backgroundColor;
+			if (colour !== 'transparent' && colour !== 'rgba(0, 0, 0, 0)' && el !== menu) {
+				menu.style.setProperty('--almanak-surface', colour);
+				break;
+			}
+		}
+	}
+
 	const links = Array.from(document.querySelectorAll('#tocList a'));
 	const targets = links.map((a) => byId(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
 	function onScroll() {

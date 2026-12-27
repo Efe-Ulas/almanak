@@ -99,13 +99,13 @@ final readonly class PostType {
 			},
 			'reading'
 		);
-		register_setting( 'reading', self::STYLE, [ 'type' => 'string', 'default' => 'design', 'sanitize_callback' => static fn( $v ): string => 'theme' === $v ? 'theme' : 'design' ] );
+		register_setting( 'reading', self::STYLE, [ 'type' => 'string', 'default' => 'theme', 'sanitize_callback' => static fn( $v ): string => 'design' === $v ? 'design' : 'theme' ] );
 		add_settings_field(
 			self::STYLE,
 			__( 'Almanak görünümü', 'almanak' ),
 			static function (): void {
-				$value = get_option( self::STYLE, 'design' );
-				foreach ( [ 'design' => __( 'Almanak tasarımı (kendi başlığı, yan içindekiler, koyu görünüm)', 'almanak' ), 'theme' => __( 'Site teması', 'almanak' ) ] as $key => $label ) {
+				$value = get_option( self::STYLE, 'theme' );
+				foreach ( [ 'theme' => __( 'Site teması', 'almanak' ), 'design' => __( 'Almanak tasarımı (kendi başlığı, yan içindekiler, koyu görünüm)', 'almanak' ) ] as $key => $label ) {
 					printf( '<p><label><input type="radio" name="%1$s" value="%2$s" %3$s /> %4$s</label></p>', esc_attr( self::STYLE ), esc_attr( $key ), checked( $value, $key, false ), esc_html( $label ) );
 				}
 				echo '<p class="description">' . esc_html__( '"Olduğu gibi" yüklenen HTML sayfaları her zaman kendi tasarımıyla görünür.', 'almanak' ) . '</p>';

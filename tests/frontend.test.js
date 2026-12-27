@@ -8,7 +8,7 @@ const els = { themeToggle: make(), fontInc: make(), fontDec: make(), progressBar
 const attrs = {};
 const stored = {};
 vm.runInNewContext(fs.readFileSync(__dirname + '/../assets/js/frontend.js', 'utf8'), {
-	document: { documentElement: { scrollHeight: 2000, setAttribute: (k, v) => { attrs[k] = v; }, getAttribute: (k) => attrs[k] }, getElementById: (id) => els[id], querySelectorAll: () => [] },
+	document: { documentElement: { scrollHeight: 2000, setAttribute: (k, v) => { attrs[k] = v; }, getAttribute: (k) => attrs[k] }, getElementById: (id) => els[id], querySelector: () => null, querySelectorAll: () => [] },
 	window: { innerHeight: 1000, scrollY: 500, addEventListener() {} },
 	localStorage: { getItem: (k) => stored[k] || null, setItem: (k, v) => { stored[k] = v; } },
 });
