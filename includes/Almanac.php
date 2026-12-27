@@ -165,10 +165,15 @@ final class Almanac {
 			return;
 		}
 		$list = 'edit.php?category_name=' . $term->slug;
-		add_menu_page( __( 'Almanaklar', 'almanak' ), __( 'Almanaklar', 'almanak' ), 'edit_posts', $list, '', 'dashicons-book-alt', 6 );
+		add_menu_page( __( 'Almanaklar', 'almanak' ), __( 'Almanaklar', 'almanak' ), 'edit_posts', $list, '', self::menu_icon(), 6 );
 		add_submenu_page( $list, __( 'Tüm Almanaklar', 'almanak' ), __( 'Tüm Almanaklar', 'almanak' ), 'edit_posts', $list );
 		add_submenu_page( $list, __( 'Yeni Almanak', 'almanak' ), __( 'Yeni Almanak', 'almanak' ), 'edit_posts', 'post-new.php?almanak=1' );
 		add_submenu_page( $list, __( 'HTML Yükle', 'almanak' ), __( 'HTML Yükle', 'almanak' ), 'unfiltered_html', 'admin.php?page=' . HtmlImport::PAGE );
+	}
+
+	/** WordPress recolours an SVG passed this way to match the admin colour scheme. */
+	private static function menu_icon(): string {
+		return 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( ALMANAK_PLUGIN_DIR . 'assets/menu-icon.svg' ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Required format of menu icons.
 	}
 
 	/** "Yeni Almanak" opens a post in the category, with the sections already in place. */

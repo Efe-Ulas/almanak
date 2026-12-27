@@ -104,8 +104,15 @@ final readonly class Updater {
 			'url'          => $release['url'],
 			'package'      => $release['package'],
 			'tested'       => '',
+			'icons'        => self::icons(),
 			'requires_php' => '8.3',
 		];
+	}
+
+	/** Shown on the Updates screen; served from the installed plugin. */
+	private static function icons(): array {
+		$url = ALMANAK_PLUGIN_URL . 'assets/icon.svg';
+		return [ 'svg' => $url, 'default' => $url ];
 	}
 
 	/** Fills the "View details" pop-up on the Plugins screen with the release notes. */
@@ -123,6 +130,7 @@ final readonly class Updater {
 			'version'       => $release['version'],
 			'author'        => '<a href="https://github.com/kinefi">kinefi</a>',
 			'homepage'      => 'https://github.com/' . self::REPO,
+			'icons'         => self::icons(),
 			'requires_php'  => '8.3',
 			'download_link' => $release['package'],
 			'sections'      => [

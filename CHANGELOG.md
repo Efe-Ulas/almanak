@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.1] - 2026-12-27
+
+### Added
+- Own icon in the admin menu and on the update screens.
+
 ## [0.4.0] - 2026-12-27
 
 ### Changed
