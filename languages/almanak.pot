@@ -215,10 +215,6 @@ msgstr ""
 msgid "Dizin ve kardeş dosyalar yıla göre gruplanır."
 msgstr ""
 
-#: includes/Page.php
-msgid "Diğer almanaklar"
-msgstr ""
-
 #: assets/js/editor.js
 msgid "Doluluk %"
 msgstr ""

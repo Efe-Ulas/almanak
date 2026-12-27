@@ -58,7 +58,7 @@ require __DIR__ . '/header.php';
 			<div class="toc-archive-box">
 				<strong><?php echo esc_html( Page::siblings_heading( $almanak_post->ID ) ); ?></strong>
 				<?php foreach ( $almanak_siblings as $almanak_sibling ) : ?>
-					<a class="toc-sibling-link" href="<?php echo esc_url( get_permalink( $almanak_sibling ) ); ?>">→ <?php echo esc_html( get_the_title( $almanak_sibling ) ); ?></a><br>
+					<a class="toc-sibling-link" href="<?php echo esc_url( get_permalink( $almanak_sibling ) ); ?>">→ <?php echo esc_html( Page::listed_title( $almanak_sibling ) ); ?></a><br>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
@@ -73,7 +73,7 @@ require __DIR__ . '/header.php';
 						<li><a href="#<?php echo esc_attr( $almanak_item['id'] ); ?>"><?php echo esc_html( $almanak_item['title'] ); ?></a></li>
 					<?php endforeach; ?>
 					<?php foreach ( $almanak_siblings as $almanak_sibling ) : ?>
-						<li><a href="<?php echo esc_url( get_permalink( $almanak_sibling ) ); ?>">→ <?php echo esc_html( get_the_title( $almanak_sibling ) ); ?></a></li>
+						<li><a href="<?php echo esc_url( get_permalink( $almanak_sibling ) ); ?>">→ <?php echo esc_html( Page::listed_title( $almanak_sibling ) ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</details>

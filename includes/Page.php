@@ -79,22 +79,17 @@ final readonly class Page {
 			$toc .= '<li><a href="#' . esc_attr( $item['id'] ) . '">' . esc_html( $item['label'] ) . '</a></li>';
 		}
 		$others = '';
-		foreach ( Almanac::find( [ 'post__not_in' => [ $post->ID ], 'orderby' => 'title', 'order' => 'ASC' ] ) as $other ) {
-			$others .= '<li><a href="' . esc_url( get_permalink( $other ) ) . '">' . esc_html( get_the_title( $other ) ) . '</a></li>';
+		foreach ( self::siblings( $post->ID ) as $other ) {
+			$others .= '<li><a href="' . esc_url( get_permalink( $other ) ) . '">' . esc_html( self::listed_title( $other ) ) . '</a></li>';
 		}
 		$all   = '<p><a href="' . esc_url( Almanac::directory_url() ) . '">' . esc_html__( 'Tüm Almanaklar', 'almanak' ) . ' →</a></p>';
-		$head .= $others ? '<details class="almanak-others"><summary>' . esc_html__( 'Diğer almanaklar', 'almanak' ) . '</summary><ul>' . $others . '</ul>' . $all . '</details>' : '';
+		$list  = $others ? '<ul>' . $others . '</ul>' : '';
+		$head .= $list ? '<details class="almanak-others" open><summary>' . esc_html( self::siblings_heading( $post->ID ) ) . '</summary>' . $list . '</details>' : '';
 
 		// The section menu sits under the title and stays in view while reading.
 		$head .= $toc ? '<nav class="almanak-nav" aria-label="' . esc_attr__( 'Bölüm bağlantıları', 'almanak' ) . '"><ul id="tocList">' . $toc . '</ul></nav>' : '';
 
-		$siblings = '';
-		foreach ( self::siblings( $post->ID ) as $sibling ) {
-			$siblings .= '<li><a href="' . esc_url( get_permalink( $sibling ) ) . '">' . esc_html( get_the_title( $sibling ) ) . '</a></li>';
-		}
-		$siblings = $siblings ? '<p><strong>' . esc_html( self::siblings_heading( $post->ID ) ) . '</strong></p><ul>' . $siblings . '</ul>' : '';
-
-		return '<div class="almanak-embed"><div class="article-content">' . $head . $content . $siblings . self::adjacent( $post->ID ) . $all . '</div></div>';
+		return '<div class="almanak-embed"><div class="article-content">' . $head . $content . self::adjacent( $post->ID ) . $all . '</div></div>';
 	}
 
 	/** The almanac replaces the theme's page, so the theme's own styles are removed to keep them from leaking in. */
@@ -232,15 +227,27 @@ final readonly class Page {
 		return $count;
 	}
 
-	/** Other published almanacs of the same year. */
+	/** Statuses besides "published" that this visitor may see listed, with their labels. */
+	private static function unpublished_labels(): array {
+		return current_user_can( 'edit_others_posts' ) ? [
+			'draft'   => __( 'Taslak', 'almanak' ),
+			'pending' => __( 'İncelemede', 'almanak' ),
+			'future'  => __( 'Zamanlanmış', 'almanak' ),
+			'private' => __( 'Özel', 'almanak' ),
+		] : [];
+	}
+
+	/** Other almanacs of the same year, grouped the way the directory groups them. */
 	public static function siblings( int $post_id ): array {
-		$year = (string) get_post_meta( $post_id, 'almanak_year', true );
-		$args = [ 'numberposts' => 30, 'post__not_in' => [ $post_id ], 'orderby' => 'title', 'order' => 'ASC', 'has_password' => false ];
-		if ( '' !== $year ) {
-			$args['meta_key']   = 'almanak_year';
-			$args['meta_value'] = $year;
-		}
-		return Almanac::find( $args );
+		$year = self::year( get_post( $post_id ) );
+		$all  = Almanac::find( [ 'post_status' => array_merge( [ 'publish' ], array_keys( self::unpublished_labels() ) ), 'post__not_in' => [ $post_id ], 'orderby' => 'title', 'order' => 'ASC' ] );
+		return array_values( array_filter( $all, static fn( $post ): bool => self::year( $post ) === $year ) );
+	}
+
+	/** Title of a listed almanac, with its status when it is not published. */
+	public static function listed_title( \WP_Post $post ): string {
+		$label = self::unpublished_labels()[ $post->post_status ] ?? '';
+		return get_the_title( $post ) . ( '' === $label ? '' : ' (' . $label . ')' );
 	}
 
 	/** Links to the almanac published just before and just after this one. */
@@ -259,11 +266,10 @@ final readonly class Page {
 		return '' === $links ? '' : '<nav class="almanak-adjacent" aria-label="' . esc_attr__( 'Önceki ve sonraki almanak', 'almanak' ) . '">' . $links . '</nav>';
 	}
 
-	/** "2026 Almanakları"; without a year the list is not limited to one, so it is just the others. */
+	/** "2026 Almanakları". */
 	public static function siblings_heading( int $post_id ): string {
-		$year = (string) get_post_meta( $post_id, 'almanak_year', true );
 		/* translators: %s: year */
-		return '' === $year ? __( 'Diğer almanaklar', 'almanak' ) : sprintf( __( '%s Almanakları', 'almanak' ), $year );
+		return sprintf( __( '%s Almanakları', 'almanak' ), self::year( get_post( $post_id ) ) );
 	}
 
 	public static function year( \WP_Post $post ): string {
@@ -279,12 +285,7 @@ final readonly class Page {
 	/** Cards of every published almanac, newest year first. Those who manage others' posts also see unpublished ones. */
 	public static function directory(): string {
 		$years = [];
-		$labels = current_user_can( 'edit_others_posts' ) ? [
-			'draft'   => __( 'Taslak', 'almanak' ),
-			'pending' => __( 'İncelemede', 'almanak' ),
-			'future'  => __( 'Zamanlanmış', 'almanak' ),
-			'private' => __( 'Özel', 'almanak' ),
-		] : [];
+		$labels = self::unpublished_labels();
 		foreach ( Almanac::find( [ 'post_status' => array_merge( [ 'publish' ], array_keys( $labels ) ), 'orderby' => 'title', 'order' => 'ASC' ] ) as $post ) {
 			$years[ self::year( $post ) ][] = $post;
 		}

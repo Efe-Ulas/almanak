@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.5] - 2026-12-27
+
+### Changed
+- The year's almanacs ("2026 Almanakları") are listed under the title, open, instead of at the end. Editors also see unpublished ones there, labelled.
+- The list groups by year the same way the directory does, so almanacs without a year in their details are included.
+
 ## [0.4.4] - 2026-12-27
 
 ### Changed

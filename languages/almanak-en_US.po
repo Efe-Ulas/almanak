@@ -215,10 +215,6 @@ msgstr "Footnotes"
 msgid "Dizin ve kardeş dosyalar yıla göre gruplanır."
 msgstr "The directory and sister dossiers are grouped by year."
 
-#: includes/Page.php
-msgid "Diğer almanaklar"
-msgstr "Other almanacs"
-
 #: assets/js/editor.js
 msgid "Doluluk %"
 msgstr "Fill %"
