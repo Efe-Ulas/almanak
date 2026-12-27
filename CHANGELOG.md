@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0] - 2026-12-27
+
+### Changed
+- Almanacs are ordinary posts in the "Almanak" category, so they follow the site's address structure and are reported by statistics plugins like any post. Existing almanacs are converted on update; old `/almanak/...` addresses redirect.
+- The directory is a page named "Almanaklar", created on update.
+- Almanacs are left out of the home page unless chosen in Settings → Reading.
+- Author and date are hidden on almanacs.
+
 ## [0.3.0] - 2026-12-27
 
 ### Changed

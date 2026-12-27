@@ -104,4 +104,5 @@ T = {
     'Üstte görünen': 'Shown on top',
     'İkinci değer (ikili grafik)': 'Second value (paired chart)',
     '→ Yazıyı oku': '→ Read the article',
+    'Ana sayfada diğer yazılarla birlikte göster': 'Show on the home page with other posts',
 }

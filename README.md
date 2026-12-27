@@ -2,7 +2,7 @@
 
 **English** | [Türkçe](README.tr.md)
 
-Write and publish yearly almanacs as their own post type, with blocks for sections, stat cards, tables,
+Write and publish yearly almanacs as posts in an "Almanak" category, with blocks for sections, stat cards, tables,
 chronologies and cards, a full-page reading design and a directory at `/almanaklar/`.
 
 Ready-made HTML almanacs can be converted into editable posts (Almanacs → Upload HTML). They can use the

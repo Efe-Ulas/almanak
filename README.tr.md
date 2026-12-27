@@ -2,7 +2,7 @@
 
 [English](README.md) | **Türkçe**
 
-Yıllık almanak dosyalarını ayrı bir yazı türü olarak hazırlamak ve yayımlamak için.
+Yıllık almanak dosyalarını hazırlamak ve yayımlamak için. Her almanak "Almanak" kategorisinde normal bir yazıdır.
 
 ## Gereksinimler
 
@@ -23,12 +23,12 @@ Aynı adlı dosyayı yeniden eklemek içeriği dosyadakiyle değiştirir. Yalnı
 
 ## Kullanım
 
-1. **Almanaklar → Yeni Almanak**: bölüm iskeleti hazır gelir.
+1. **Almanaklar → Yeni Almanak**: kategori ve bölüm iskeleti hazır gelir.
 2. Kenar çubuğundaki **Almanak künyesi**nden yıl, inceleme dönemi ve yayıncıyı girin; **Özet** başlığın altında görünür.
-3. Görseller için WordPress'in **Görsel** bloğunu (büyütme: "Tıklayınca büyüt"), alıntılar için **Alıntı**, dipnotlar için editörün **Dipnot** özelliğini kullanın.
-4. Dizin `/almanaklar/` adresindedir. **Ayarlar → Okuma** altından almanaklar ana sayfa ve RSS akışına da alınabilir.
+3. Dizin, güncellemede oluşturulan "Almanaklar" sayfasıdır (`/almanaklar/`).
+4. Almanaklar ana sayfada görünmez; **Ayarlar → Okuma** altından açılabilir. Yazar ve tarih almanaklarda gizlenir.
 
-Eklenti silindiğinde almanaklar veritabanında kalır.
+Eklenti silindiğinde yazılar kalır.
 
 ## Geliştirme
 

@@ -32,21 +32,15 @@ final readonly class HtmlImport {
 	/** Lets the block editor warn that the text of an uploaded almanac is not what visitors see. */
 	public function register_flag(): void {
 		register_rest_field(
-			PostType::TYPE,
+			'post',
 			'almanak_is_html',
 			[ 'get_callback' => static fn( array $post ): bool => metadata_exists( 'post', (int) $post['id'], self::HTML ) ]
 		);
 	}
 
 	public function menu(): void {
-		add_submenu_page(
-			'edit.php?post_type=' . PostType::TYPE,
-			__( 'HTML Yükle', 'almanak' ),
-			__( 'HTML Yükle', 'almanak' ),
-			'unfiltered_html',
-			self::PAGE,
-			[ $this, 'render' ]
-		);
+		// Hidden page; the "Almanaklar" menu links to it.
+		add_submenu_page( 'options.php', __( 'HTML Yükle', 'almanak' ), __( 'HTML Yükle', 'almanak' ), 'unfiltered_html', self::PAGE, [ $this, 'render' ] );
 	}
 
 	/**
@@ -96,7 +90,7 @@ final readonly class HtmlImport {
 	/** @return array<string, string> Imported file name => address of its almanac. */
 	private static function addresses(): array {
 		$map = [];
-		foreach ( get_posts( [ 'post_type' => PostType::TYPE, 'post_status' => 'publish', 'numberposts' => -1, 'meta_key' => self::FILE ] ) as $post ) {
+		foreach ( Almanac::find( [ 'meta_key' => self::FILE ] ) as $post ) {
 			$map[ (string) get_post_meta( $post->ID, self::FILE, true ) ] = esc_url( get_permalink( $post ) );
 		}
 		return $map;
@@ -104,7 +98,7 @@ final readonly class HtmlImport {
 
 	/** Converted almanacs still link to each other's files; point those links at the almanacs. */
 	public function relink_content( string $content ): string {
-		return PostType::TYPE === get_post_type() && str_contains( $content, '.html' ) ? self::relink( $content, self::addresses() ) : $content;
+		return Almanac::is( (int) get_the_ID() ) && str_contains( $content, '.html' ) ? self::relink( $content, self::addresses() ) : $content;
 	}
 
 	/** Saves an image embedded in the file to the media library, once per picture. */
@@ -159,10 +153,10 @@ final readonly class HtmlImport {
 			return new \WP_Error( 'almanak_html', __( 'UTF-8 bir HTML dosyası değil.', 'almanak' ) );
 		}
 
-		$existing = get_posts( [ 'post_type' => PostType::TYPE, 'post_status' => [ 'publish', 'draft', 'pending', 'private', 'future' ], 'numberposts' => 1, 'meta_key' => self::FILE, 'meta_value' => $filename ] );
+		$existing = get_posts( [ 'post_type' => 'post', 'post_status' => [ 'publish', 'draft', 'pending', 'private', 'future' ], 'numberposts' => 1, 'meta_key' => self::FILE, 'meta_value' => $filename ] );
 		$info     = self::read( $html, $filename );
 		$post     = [
-			'post_type'    => PostType::TYPE,
+			'post_type'    => 'post',
 			'post_status'  => $publish ? 'publish' : 'draft',
 			'post_title'   => $info['title'],
 			'post_excerpt' => $info['excerpt'],
@@ -190,6 +184,8 @@ final readonly class HtmlImport {
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
+		$categories = array_diff( wp_get_post_categories( $id ), [ (int) get_option( 'default_category' ) ] );
+		wp_set_post_categories( $id, array_values( array_unique( array_merge( $categories, [ Almanac::category() ] ) ) ) );
 		if ( $convert ) {
 			delete_post_meta( $id, self::HTML );
 			foreach ( [ 'kicker', 'period', 'publisher' ] as $key ) {
@@ -226,7 +222,7 @@ final readonly class HtmlImport {
 		if ( ! is_404() || ! str_contains( $path, '/uploads/' ) || ! preg_match( '/\.html?$/i', $path ) ) {
 			return;
 		}
-		$found = get_posts( [ 'post_type' => PostType::TYPE, 'post_status' => 'publish', 'numberposts' => 1, 'meta_key' => self::FILE, 'meta_value' => wp_basename( $path ) ] );
+		$found = Almanac::find( [ 'numberposts' => 1, 'meta_key' => self::FILE, 'meta_value' => wp_basename( $path ) ] );
 		if ( $found ) {
 			wp_safe_redirect( (string) get_permalink( $found[0] ), 301 );
 			exit;
@@ -263,7 +259,7 @@ final readonly class HtmlImport {
 		}
 
 		set_transient( self::ACTION . get_current_user_id(), $results, 5 * MINUTE_IN_SECONDS );
-		wp_safe_redirect( admin_url( 'edit.php?post_type=' . PostType::TYPE . '&page=' . self::PAGE ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE ) );
 		exit;
 	}
 
@@ -300,7 +296,7 @@ final readonly class HtmlImport {
 						<?php foreach ( $attachments as $attachment ) : ?>
 							<?php
 							$name     = wp_basename( (string) get_attached_file( $attachment->ID ) );
-							$imported = get_posts( [ 'post_type' => PostType::TYPE, 'post_status' => 'any', 'numberposts' => 1, 'meta_key' => self::FILE, 'meta_value' => $name ] );
+							$imported = get_posts( [ 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1, 'meta_key' => self::FILE, 'meta_value' => $name ] );
 							?>
 							<p><label><input type="checkbox" name="media[]" value="<?php echo esc_attr( (string) $attachment->ID ); ?>"> <?php echo esc_html( $name ); ?></label>
 								<?php if ( $imported ) : ?>
@@ -321,7 +317,7 @@ final readonly class HtmlImport {
 				<p><label><input type="checkbox" name="publish" value="1" checked> <?php esc_html_e( 'Hemen yayımla', 'almanak' ); ?></label></p>
 				<?php submit_button( __( 'Almanaklara ekle', 'almanak' ) ); ?>
 			</form>
-			<p><a href="<?php echo esc_url( (string) get_post_type_archive_link( PostType::TYPE ) ); ?>"><?php esc_html_e( 'Almanak dizinini aç', 'almanak' ); ?> →</a></p>
+			<p><a href="<?php echo esc_url( Almanac::directory_url() ); ?>"><?php esc_html_e( 'Almanak dizinini aç', 'almanak' ); ?> →</a></p>
 		</div>
 		<?php
 	}

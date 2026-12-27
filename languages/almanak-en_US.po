@@ -3,7 +3,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: en_US\n"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "\"Olduğu gibi\" yüklenen HTML sayfaları her zaman kendi tasarımıyla görünür."
 msgstr "HTML pages uploaded \"as is\" always keep their own design."
 
@@ -11,13 +11,9 @@ msgstr "HTML pages uploaded \"as is\" always keep their own design."
 msgid "Adres"
 msgstr "Address"
 
-#: includes/Blocks.php includes/PostType.php
+#: includes/Almanac.php includes/Blocks.php
 msgid "Almanak"
 msgstr "Almanac"
-
-#: includes/PostType.php
-msgid "Almanak Ara"
-msgstr "Search Almanacs"
 
 #: assets/js/editor.js
 msgid "Almanak Arşivi"
@@ -31,7 +27,7 @@ msgstr "Almanac Section"
 msgid "Almanak Dipnotları"
 msgstr "Almanac Footnotes"
 
-#: includes/Page.php assets/js/editor.js
+#: assets/js/editor.js
 msgid "Almanak Dizini"
 msgstr "Almanac Directory"
 
@@ -47,15 +43,11 @@ msgstr "Almanac Card"
 msgid "Almanak Tablosu"
 msgstr "Almanac Table"
 
-#: includes/PostType.php
-msgid "Almanak bulunamadı."
-msgstr "No almanacs found."
-
 #: includes/HtmlImport.php
 msgid "Almanak dizinini aç"
 msgstr "Open the almanac directory"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Almanak görünümü"
 msgstr "Almanac appearance"
 
@@ -67,25 +59,17 @@ msgstr "Almanac details"
 msgid "Almanak tasarımı"
 msgstr "Almanac design"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Almanak tasarımı (kendi başlığı, yan içindekiler, koyu görünüm)"
 msgstr "Almanac design (own header, side contents, dark mode)"
 
-#: includes/PostType.php templates/archive.php
+#: includes/Almanac.php
 msgid "Almanaklar"
 msgstr "Almanacs"
 
 #: includes/HtmlImport.php
 msgid "Almanaklara ekle"
 msgstr "Add to almanacs"
-
-#: includes/PostType.php
-msgid "Almanağı Düzenle"
-msgstr "Edit Almanac"
-
-#: includes/PostType.php
-msgid "Almanağı Görüntüle"
-msgstr "View Almanac"
 
 #: assets/js/editor.js
 msgid "Alt sınır"
@@ -103,15 +87,15 @@ msgstr "Use the + below to add a card."
 msgid "Alttaki + ile yeni olay ekleyin."
 msgstr "Use the + below to add an event."
 
-#: includes/PostType.php
-msgid "Ana sayfa ve RSS akışında yazılarla birlikte göster"
-msgstr "Show together with posts on the home page and in the RSS feed"
+#: includes/Almanac.php
+msgid "Ana sayfada diğer yazılarla birlikte göster"
+msgstr "Show on the home page with other posts"
 
 #: includes/Blocks.php
 msgid "Ara:"
 msgstr "Search:"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Arşiv"
 msgstr "Archive"
 
@@ -143,11 +127,11 @@ msgstr "Search title, author or topic…"
 msgid "Başlığın altındaki özet için \"Özet\" alanını kullanın."
 msgstr "Use the \"Excerpt\" field for the summary under the title."
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Beş Dinamik"
 msgstr "Five Dynamics"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Beş Yapısal Dinamik"
 msgstr "Five Structural Dynamics"
 
@@ -171,19 +155,19 @@ msgstr "You are not allowed to do this."
 msgid "Bölüm"
 msgstr "Section"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Bölüm I"
 msgstr "Part I"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Bölüm II"
 msgstr "Part II"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Bölüm III"
 msgstr "Part III"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Bölüm IV"
 msgstr "Part IV"
 
@@ -219,7 +203,7 @@ msgstr "Add footnote"
 msgid "Dipnot:"
 msgstr "Footnotes:"
 
-#: includes/PostType.php assets/js/editor.js
+#: includes/Almanac.php assets/js/editor.js
 msgid "Dipnotlar"
 msgstr "Footnotes"
 
@@ -247,7 +231,7 @@ msgstr "The file could not be uploaded (it may exceed the size limit)."
 msgid "Dönem:"
 msgstr "Period:"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Dört Çeyrekte Kronoloji"
 msgstr "Chronology in Four Quarters"
 
@@ -275,7 +259,7 @@ msgstr "Places threshold or scenario cards side by side."
 msgid "Filtre teması"
 msgstr "Filter theme"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Gelecek Yıl Perspektifi"
 msgstr "Outlook for Next Year"
 
@@ -303,7 +287,7 @@ msgstr "Appearance"
 msgid "Gösterge açıklamaları"
 msgstr "Legend"
 
-#: includes/HtmlImport.php
+#: includes/Almanac.php includes/HtmlImport.php
 msgid "HTML Yükle"
 msgstr "Upload HTML"
 
@@ -387,7 +371,7 @@ msgstr "Card type"
 msgid "Kaynak notu"
 msgstr "Source note"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Kaynakça"
 msgstr "Sources"
 
@@ -399,7 +383,7 @@ msgstr "ID (e.g. fn-1)"
 msgid "Koyu Mod"
 msgstr "Dark mode"
 
-#: includes/PostType.php assets/js/editor.js
+#: includes/Almanac.php assets/js/editor.js
 msgid "Kronoloji"
 msgstr "Chronology"
 
@@ -467,7 +451,7 @@ msgstr "There are no HTML files in the media library."
 msgid "Ortam kütüphanesinden"
 msgstr "From the media library"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Perspektif"
 msgstr "Outlook"
 
@@ -495,11 +479,11 @@ msgstr "Stat Card"
 msgid "Sayı kartı"
 msgstr "Stat card"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Sayısal Bilanço"
 msgstr "Figures"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Sayısal ve Sınıfsal Bilanço"
 msgstr "The Year in Figures and Class"
 
@@ -527,7 +511,7 @@ msgstr "Scenario"
 msgid "Sil"
 msgstr "Remove"
 
-#: includes/PostType.php assets/js/editor.js
+#: includes/Almanac.php assets/js/editor.js
 msgid "Site teması"
 msgstr "Site theme"
 
@@ -539,11 +523,11 @@ msgstr "Search posts on this site"
 msgid "Sitedeki ayar"
 msgstr "Site setting"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Sunuş"
 msgstr "Foreword"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Sunuş / Editoryal Giriş"
 msgstr "Foreword / Editorial"
 
@@ -583,7 +567,7 @@ msgstr "Theme:"
 msgid "Turuncu"
 msgstr "Orange"
 
-#: includes/PostType.php templates/footer.php
+#: includes/Almanac.php templates/footer.php
 msgid "Tüm Almanaklar"
 msgstr "All Almanacs"
 
@@ -639,13 +623,9 @@ msgstr "Smaller text"
 msgid "Yazı ekle"
 msgstr "Add article"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Yeni Almanak"
 msgstr "New Almanac"
-
-#: includes/PostType.php
-msgid "Yeni Almanak Ekle"
-msgstr "Add New Almanac"
 
 #: assets/js/editor.js
 msgid "Yeşil"
@@ -659,7 +639,7 @@ msgstr "Comments"
 msgid "Yıl"
 msgstr "Year"
 
-#: includes/PostType.php
+#: includes/Almanac.php
 msgid "Yıl Arşivi"
 msgstr "Archive of the Year"
 

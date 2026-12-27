@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="header-inner">
 		<div class="brand">
 			<a class="brand-title" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php bloginfo( 'name' ); ?></a>
-			<a class="brand-tag" href="<?php echo esc_url( (string) get_post_type_archive_link( 'almanak' ) ); ?>"><?php esc_html_e( 'Dosya / Almanak', 'almanak' ); ?></a>
+			<a class="brand-tag" href="<?php echo esc_url( Almanak\Almanac::directory_url() ); ?>"><?php esc_html_e( 'Dosya / Almanak', 'almanak' ); ?></a>
 		</div>
 		<nav class="header-nav" aria-label="<?php esc_attr_e( 'Bölüm bağlantıları', 'almanak' ); ?>">
 			<?php foreach ( $almanak_nav as $almanak_item ) : ?>

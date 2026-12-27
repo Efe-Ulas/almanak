@@ -8,28 +8,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** The full-page design of a single almanac and of the /almanaklar/ directory. */
+/** The full-page design of a single almanac and the directory cards. */
 final readonly class Page {
 	public function register(): void {
-		add_action( 'init', [ $this, 'register_directory_template' ] );
 		add_filter( 'template_include', [ $this, 'template' ], 99 );
 		add_filter( 'comments_template', [ $this, 'comments' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'assets' ], PHP_INT_MAX );
 		add_filter( 'the_content', [ $this, 'embed' ], 30 );
+		add_filter( 'body_class', [ $this, 'body_class' ] );
 	}
 
 	/** Whether this request is drawn with the almanac's own full-page design. */
 	private static function active(): bool {
-		if ( is_post_type_archive( PostType::TYPE ) ) {
-			return ! self::in_theme();
-		}
-		return is_singular( PostType::TYPE ) && ( self::is_upload() || ! self::in_theme( (int) get_queried_object_id() ) );
+		return Almanac::viewing() && ( self::is_upload() || ! self::in_theme( (int) get_queried_object_id() ) );
 	}
 
 	/** The site-wide choice, which one almanac may override. */
 	public static function in_theme( int $post_id = 0 ): bool {
 		$own = $post_id ? (string) get_post_meta( $post_id, 'almanak_style', true ) : '';
-		return 'theme' === ( $own ?: get_option( PostType::STYLE, 'theme' ) );
+		return 'theme' === ( $own ?: get_option( Almanac::STYLE, 'theme' ) );
 	}
 
 	/** An uploaded HTML page kept as it is; it always keeps its own design. */
@@ -37,43 +34,33 @@ final readonly class Page {
 		return metadata_exists( 'post', (int) get_queried_object_id(), HtmlImport::HTML ) && ! post_password_required( get_queried_object_id() );
 	}
 
-	/** The directory page of a block theme: its own header and footer around the cards. Editable in the site editor. */
-	public function register_directory_template(): void {
-		register_block_template(
-			'almanak//archive-almanak',
-			[
-				'title'   => __( 'Almanak Dizini', 'almanak' ),
-				'content' => '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->'
-					. '<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} --><main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">'
-					. '<!-- wp:query-title {"type":"archive","showPrefix":false,"align":"wide"} /--><!-- wp:almanak/directory /-->'
-					. '</main><!-- /wp:group -->'
-					. '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->',
-			]
-		);
-	}
-
 	public function template( string $template ): string {
-		if ( is_post_type_archive( PostType::TYPE ) && self::in_theme() && ! wp_is_block_theme() ) {
-			return ALMANAK_PLUGIN_DIR . 'templates/archive-theme.php';
-		}
 		if ( is_embed() || ! self::active() ) {
 			return $template;
 		}
 		// A password protected upload falls back to the normal template, which asks for the password.
-		if ( is_singular() && self::is_upload() ) {
+		if ( self::is_upload() ) {
 			return ALMANAK_PLUGIN_DIR . 'templates/html.php';
 		}
-		return ALMANAK_PLUGIN_DIR . 'templates/' . ( is_singular() ? 'single' : 'archive' ) . '.php';
+		return ALMANAK_PLUGIN_DIR . 'templates/single.php';
+	}
+
+	/** Lets the stylesheet hide the author and date the theme prints for ordinary posts. */
+	public function body_class( array $classes ): array {
+		if ( Almanac::viewing() ) {
+			$classes[] = 'almanak-single';
+		}
+		return $classes;
 	}
 
 	/** Block themes have no comments.php, so the almanac brings its own. */
 	public function comments( string $file ): string {
-		return is_singular( PostType::TYPE ) && self::active() ? ALMANAK_PLUGIN_DIR . 'templates/comments.php' : $file;
+		return self::active() ? ALMANAK_PLUGIN_DIR . 'templates/comments.php' : $file;
 	}
 
 	/** Inside the site theme the content brings its subtitle, facts, table of contents and sibling links along. */
 	public function embed( string $content ): string {
-		if ( ! is_singular( PostType::TYPE ) || self::active() || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() || post_password_required() ) {
+		if ( ! Almanac::viewing() || self::active() || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() || post_password_required() ) {
 			return $content;
 		}
 		$post = get_post();
@@ -106,7 +93,7 @@ final readonly class Page {
 	/** The almanac replaces the theme's page, so the theme's own styles are removed to keep them from leaking in. */
 	public function assets(): void {
 		if ( ! self::active() ) {
-			if ( is_singular( PostType::TYPE ) ) {
+			if ( Almanac::viewing() ) {
 				wp_enqueue_style( 'almanak-embed', ALMANAK_PLUGIN_URL . 'assets/css/embed.css', [], ALMANAK_VERSION );
 				self::script();
 			}
@@ -241,12 +228,12 @@ final readonly class Page {
 	/** Other published almanacs of the same year. */
 	public static function siblings( int $post_id ): array {
 		$year = (string) get_post_meta( $post_id, 'almanak_year', true );
-		$args = [ 'post_type' => PostType::TYPE, 'post_status' => 'publish', 'numberposts' => 30, 'post__not_in' => [ $post_id ], 'orderby' => 'title', 'order' => 'ASC', 'has_password' => false ];
+		$args = [ 'numberposts' => 30, 'post__not_in' => [ $post_id ], 'orderby' => 'title', 'order' => 'ASC', 'has_password' => false ];
 		if ( '' !== $year ) {
 			$args['meta_key']   = 'almanak_year';
 			$args['meta_value'] = $year;
 		}
-		return get_posts( $args );
+		return Almanac::find( $args );
 	}
 
 	public static function year( \WP_Post $post ): string {
@@ -262,7 +249,7 @@ final readonly class Page {
 	/** Cards of every published almanac, newest year first. */
 	public static function directory(): string {
 		$years = [];
-		foreach ( get_posts( [ 'post_type' => PostType::TYPE, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ] ) as $post ) {
+		foreach ( Almanac::find( [ 'orderby' => 'title', 'order' => 'ASC' ] ) as $post ) {
 			$years[ self::year( $post ) ][] = $post;
 		}
 		if ( ! $years ) {

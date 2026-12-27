@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <footer class="site-footer">
 	<div class="footer-inner">
 		<div class="footer-brand"><?php bloginfo( 'name' ); ?></div>
-		<a class="footer-link" href="<?php echo esc_url( (string) get_post_type_archive_link( 'almanak' ) ); ?>"><?php esc_html_e( 'Tüm Almanaklar', 'almanak' ); ?> →</a>
+		<a class="footer-link" href="<?php echo esc_url( Almanak\Almanac::directory_url() ); ?>"><?php esc_html_e( 'Tüm Almanaklar', 'almanak' ); ?> →</a>
 	</div>
 </footer>
 <?php wp_footer(); ?>

@@ -209,12 +209,13 @@
 	});
 
 	function Settings() {
-		const { type, meta } = useSelect((s) => ({
+		const { type, meta, categories } = useSelect((s) => ({
 			type: s('core/editor').getCurrentPostType(),
 			meta: s('core/editor').getEditedPostAttribute('meta'),
+			categories: s('core/editor').getEditedPostAttribute('categories') || [],
 		}), []);
 		const { editPost } = useDispatch('core/editor');
-		if (type !== 'almanak' || !meta) {
+		if (type !== 'post' || !categories.includes(window.almanakCategory) || !meta) {
 			return null;
 		}
 		const input = (key, label, help) => el(TextControl, {
