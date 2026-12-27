@@ -280,3 +280,9 @@ html.almanak-page[data-theme="dark"] th { background: #262a34; color: #f5f2eb; }
 @media (max-width: 780px) { .almanak-page .article-content .photo-diptych { grid-template-columns: 1fr; } }
 .almanak-dir-card.is-unpublished { border-style: dashed; }
 .almanak-dir-status { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.72rem; }
+.almanak-page .almanak-adjacent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; }
+.almanak-page .almanak-adjacent a { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); color: inherit; text-decoration: none; }
+.almanak-page .almanak-adjacent a:hover { border-color: var(--accent); }
+.almanak-page .almanak-adjacent span { font-size: 0.8rem; color: var(--ink-muted); }
+.almanak-page .almanak-adjacent .almanak-next { grid-column: 2; text-align: right; }
+@media (max-width: 600px) { .almanak-page .almanak-adjacent { grid-template-columns: 1fr; } .almanak-page .almanak-adjacent .almanak-next { grid-column: 1; } }

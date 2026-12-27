@@ -78,6 +78,13 @@ final readonly class Page {
 		foreach ( self::contents( $post->post_content ) as $item ) {
 			$toc .= '<li><a href="#' . esc_attr( $item['id'] ) . '">' . esc_html( $item['label'] ) . '</a></li>';
 		}
+		$others = '';
+		foreach ( Almanac::find( [ 'post__not_in' => [ $post->ID ], 'orderby' => 'title', 'order' => 'ASC' ] ) as $other ) {
+			$others .= '<li><a href="' . esc_url( get_permalink( $other ) ) . '">' . esc_html( get_the_title( $other ) ) . '</a></li>';
+		}
+		$all   = '<p><a href="' . esc_url( Almanac::directory_url() ) . '">' . esc_html__( 'Tüm Almanaklar', 'almanak' ) . ' →</a></p>';
+		$head .= $others ? '<details class="almanak-others"><summary>' . esc_html__( 'Diğer almanaklar', 'almanak' ) . '</summary><ul>' . $others . '</ul>' . $all . '</details>' : '';
+
 		// The section menu sits under the title and stays in view while reading.
 		$head .= $toc ? '<nav class="almanak-nav" aria-label="' . esc_attr__( 'Bölüm bağlantıları', 'almanak' ) . '"><ul id="tocList">' . $toc . '</ul></nav>' : '';
 
@@ -87,7 +94,7 @@ final readonly class Page {
 		}
 		$siblings = $siblings ? '<p><strong>' . esc_html__( 'Kardeş Dosyalar', 'almanak' ) . '</strong></p><ul>' . $siblings . '</ul>' : '';
 
-		return '<div class="almanak-embed"><div class="article-content">' . $head . $content . $siblings . '</div></div>';
+		return '<div class="almanak-embed"><div class="article-content">' . $head . $content . $siblings . self::adjacent( $post->ID ) . $all . '</div></div>';
 	}
 
 	/** The almanac replaces the theme's page, so the theme's own styles are removed to keep them from leaking in. */
@@ -234,6 +241,22 @@ final readonly class Page {
 			$args['meta_value'] = $year;
 		}
 		return Almanac::find( $args );
+	}
+
+	/** Links to the almanac published just before and just after this one. */
+	public static function adjacent( int $post_id ): string {
+		$all = Almanac::find( [ 'orderby' => [ 'date' => 'ASC', 'ID' => 'ASC' ] ] );
+		$at  = array_search( $post_id, array_column( $all, 'ID' ), true );
+		if ( false === $at ) {
+			return '';
+		}
+		$links = '';
+		foreach ( [ 'prev' => [ $at - 1, __( '← Önceki almanak', 'almanak' ) ], 'next' => [ $at + 1, __( 'Sonraki almanak →', 'almanak' ) ] ] as $side => [ $i, $label ] ) {
+			if ( isset( $all[ $i ] ) ) {
+				$links .= '<a class="almanak-' . $side . '" rel="' . $side . '" href="' . esc_url( get_permalink( $all[ $i ] ) ) . '"><span>' . esc_html( $label ) . '</span><strong>' . esc_html( get_the_title( $all[ $i ] ) ) . '</strong></a>';
+			}
+		}
+		return '' === $links ? '' : '<nav class="almanak-adjacent" aria-label="' . esc_attr__( 'Önceki ve sonraki almanak', 'almanak' ) . '">' . $links . '</nav>';
 	}
 
 	public static function year( \WP_Post $post ): string {

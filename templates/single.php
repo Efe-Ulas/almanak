@@ -79,6 +79,7 @@ require __DIR__ . '/header.php';
 			</details>
 		<?php endif; ?>
 		<?php the_content(); ?>
+		<?php echo Page::adjacent( $almanak_post->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built. ?>
 		<?php
 		if ( ! $almanak_locked && ( comments_open() || get_comments_number() ) ) {
 			comments_template();

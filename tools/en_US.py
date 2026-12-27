@@ -106,4 +106,6 @@ T = {
     '→ Yazıyı oku': '→ Read the article',
     'Ana sayfada diğer yazılarla birlikte göster': 'Show on the home page with other posts',
     'Taslak': 'Draft', 'İncelemede': 'Pending review', 'Zamanlanmış': 'Scheduled', 'Özel': 'Private',
+    '← Önceki almanak': '← Previous almanac', 'Sonraki almanak →': 'Next almanac →', 'Önceki ve sonraki almanak': 'Previous and next almanac',
+    'Diğer almanaklar': 'Other almanacs',
 }

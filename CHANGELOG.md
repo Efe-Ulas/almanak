@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.3] - 2026-12-27
+
+### Added
+- Previous and next almanac links at the bottom of each almanac.
+- In the site theme, a list of the other almanacs under the title and a link to the directory.
+
 ## [0.4.2] - 2026-12-27
 
 ### Added

@@ -56,6 +56,11 @@ TAIL = """
 body.almanak-single .wp-block-group:has(> .wp-block-post-author-name, > .wp-block-post-author, > .wp-block-post-date):not(:has(.wp-block-post-title, .wp-block-post-content)):not(.wp-block-post-template *),
 body.almanak-single :is(.wp-block-post-author, .wp-block-post-author-name, .wp-block-post-author-biography, .wp-block-post-date):not(.wp-block-post-template *),
 body.almanak-single :is(.entry-meta, .posted-on, .posted-by, .byline, .post-meta, .post-author, .post-date, .entry-author, .entry-date, .author-bio):not(.almanak-embed *):not(.widget *) { display: none !important; }
+/* The theme's own previous/next would walk through all posts. */
+body.almanak-single :is(.post-navigation, .wp-block-post-navigation-link) { display: none !important; }
+.almanak-embed .almanak-others { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 16px; margin-block: 16px; }
+.almanak-embed .almanak-others summary { cursor: pointer; font-weight: 600; }
+.almanak-embed .almanak-others ul { margin: 10px 0; }
 .almanak-embed section { scroll-margin-top: calc(var(--almanak-top, 32px) + 60px); }
 .almanak-embed .chart-panel { border-width: 1px; border-color: var(--border-strong); padding: 0 16px 16px; }
 .almanak-embed .chart-panel-head { margin-inline: -16px; }

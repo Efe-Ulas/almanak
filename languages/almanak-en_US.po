@@ -211,6 +211,10 @@ msgstr "Footnotes"
 msgid "Dizin ve kardeş dosyalar yıla göre gruplanır."
 msgstr "The directory and sister dossiers are grouped by year."
 
+#: includes/Page.php
+msgid "Diğer almanaklar"
+msgstr "Other almanacs"
+
 #: assets/js/editor.js
 msgid "Doluluk %"
 msgstr "Fill %"
@@ -523,6 +527,10 @@ msgstr "Search posts on this site"
 msgid "Sitedeki ayar"
 msgstr "Site setting"
 
+#: includes/Page.php
+msgid "Sonraki almanak →"
+msgstr "Next almanac →"
+
 #: includes/Almanac.php
 msgid "Sunuş"
 msgstr "Foreword"
@@ -571,7 +579,7 @@ msgstr "Theme:"
 msgid "Turuncu"
 msgstr "Orange"
 
-#: includes/Almanac.php templates/footer.php
+#: includes/Almanac.php includes/Page.php templates/footer.php
 msgid "Tüm Almanaklar"
 msgstr "All Almanacs"
 
@@ -675,6 +683,10 @@ msgstr "Add bar"
 msgid "Çubuğu sil"
 msgstr "Remove bar"
 
+#: includes/Page.php
+msgid "Önceki ve sonraki almanak"
+msgstr "Previous and next almanac"
+
 #: assets/js/editor.js
 msgid "Örnek: 13 – 30 Ocak 2026"
 msgstr "Example: 13 – 30 January 2026"
@@ -734,6 +746,10 @@ msgstr "Pending review"
 #: templates/single.php
 msgid "İçindekiler"
 msgstr "Contents"
+
+#: includes/Page.php
+msgid "← Önceki almanak"
+msgstr "← Previous almanac"
 
 #: includes/Blocks.php
 msgid "→ Yazıyı oku"
