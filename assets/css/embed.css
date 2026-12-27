@@ -212,7 +212,7 @@
 .almanak-embed .almanak-nav a:hover, .almanak-embed .almanak-nav a.active { color: var(--accent); }
 .almanak-embed.almanak-embed .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 @media (min-width: 782px) { .almanak-embed .almanak-nav ul { flex-wrap: wrap; row-gap: 4px; } }
-/* Almanacs show no author or date. The first rule drops a whole "Written by … in …" row. */
+/* Almanacs show no author or date. The first rule drops a whole "Written by â€¦ in â€¦" row. */
 body.almanak-single .wp-block-group:has(> .wp-block-post-author-name, > .wp-block-post-author, > .wp-block-post-date):not(:has(.wp-block-post-title, .wp-block-post-content)):not(.wp-block-post-template *),
 body.almanak-single :is(.wp-block-post-author, .wp-block-post-author-name, .wp-block-post-author-biography, .wp-block-post-date):not(.wp-block-post-template *),
 body.almanak-single :is(.entry-meta, .posted-on, .posted-by, .byline, .post-meta, .post-author, .post-date, .entry-author, .entry-date, .author-bio):not(.almanak-embed *):not(.widget *) { display: none !important; }

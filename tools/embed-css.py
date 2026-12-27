@@ -4,7 +4,7 @@ import pathlib
 import re
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'css'
-source = re.sub(r'/\*.*?\*/', '', (root / 'almanak.css').read_text(), flags=re.S)
+source = re.sub(r'/\*.*?\*/', '', (root / 'almanak.css').read_text(encoding='utf-8'), flags=re.S)
 # The theme owns the page, so everything around the content is left out.
 CHROME = re.compile(r'body|\*|progress|site-header|header-|brand|btn-|\.hero(?!-lead)|kicker-(pill|meta)|layout-grid|toc-rail|toc-title|toc-list|toc-sub|toc-sibling|toc-archive|site-footer|footer-|almanak-dir|comment')
 
@@ -76,4 +76,4 @@ body.almanak-single :is(.post-navigation, .wp-block-post-navigation-link) { disp
 .almanak-lb-img { max-width: min(1040px, 100%); max-height: 74vh; object-fit: contain; border-radius: 4px; }
 .almanak-lb-cap { width: min(1040px, 100%); font-size: 0.9rem; line-height: 1.5; color: #dcd7ce; text-align: center; }
 """
-(root / 'embed.css').write_text(BASE + convert(source) + TAIL)
+(root / 'embed.css').write_text(BASE + convert(source) + TAIL, encoding='utf-8', newline='\n')
