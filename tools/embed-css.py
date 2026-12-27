@@ -65,6 +65,8 @@ body.almanak-single :is(.post-navigation, .wp-block-post-navigation-link) { disp
 .almanak-embed .chart-panel { border-width: 1px; border-color: var(--border-strong); padding: 0 16px 16px; }
 .almanak-embed .chart-panel-head { margin-inline: -16px; }
 .almanak-embed .chart-body { padding-top: 16px; }
+/* Prevent var(--ink) (currentColor) on white-text <th> from rendering white-on-white. */
+.almanak-embed .table-wrap thead th { background: #191816; color: #f8f6f1; }
 .almanak-embed.almanak-embed button.chart-tab.chart-tab, .almanak-embed.almanak-embed button.filter-btn.filter-btn, .almanak-embed.almanak-embed button.theme-chip.theme-chip { background: transparent; color: inherit; border: 1px solid var(--border-strong); font-family: inherit; text-decoration: none; cursor: pointer; }
 .almanak-embed.almanak-embed button.chart-tab.active, .almanak-embed.almanak-embed button.filter-btn.active, .almanak-embed.almanak-embed button.theme-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .almanak-lightbox { position: fixed; inset: 0; z-index: 99999; background: rgba(12, 13, 16, 0.92); color: #f2efe9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
